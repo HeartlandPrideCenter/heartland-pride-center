@@ -1,0 +1,31 @@
+name: HPC existing provider browser-equivalent diagnostic
+on:
+  push:
+    branches: [qa/hpc-redesign-integration]
+    paths: ['.github/workflows/hpc-email-origin-qa.yml']
+permissions:
+  contents: read
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test existing notification service with production origin
+        run: |
+          set -eu
+          endpoint="$(python -c 'import re; print(re.search(r"https://formsubmit[.]co/ajax/[a-zA-Z0-9]+", open("hpc-intake.js").read()).group(0))')"
+          status="$(curl --silent --show-error --max-time 30 --output response.json --write-out '%{http_code}' --request POST "$endpoint" --header 'Accept: application/json' --header 'Origin: https://heartlandpridecenter.org' --header 'Referer: https://heartlandpridecenter.org/contact.html' --form-string 'name=HPC Release QA (Synthetic)' --form-string 'email=heartlandpridecenter@gmail.com' --form-string 'message=Authorized synthetic email service verification; no database submission.' --form-string '_subject=HPC RELEASE QA 2026-12-19 E732' --form-string '_template=table' --form-string '_captcha=false')"
+          HTTP_STATUS="$status" python - <<'PY'
+          import json,os
+          status=int(os.environ["HTTP_STATUS"])
+          print("HTTP:",status,flush=True)
+          try:
+              with open("response.json") as f: response=json.load(f)
+          except ValueError:
+              print("Provider response was not JSON")
+              raise SystemExit(1)
+          accepted=str(response.get("success","")).lower()=="true"
+          print("Provider accepted:",accepted)
+          assert 200<=status<300 and accepted
+          PY
