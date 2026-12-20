@@ -1,0 +1,85 @@
+/* Living metal: a visible, sculptural layer woven around the informational content. */
+:root{
+ --liquid-edge:polygon(4.00% 29.00%,5.00% 27.13%,6.00% 24.44%,7.00% 21.52%,8.00% 19.00%,9.00% 16.92%,10.00% 15.00%,11.00% 13.33%,12.00% 12.00%,13.00% 11.01%,14.00% 10.31%,15.00% 9.96%,16.00% 10.00%,17.00% 10.46%,18.00% 11.31%,19.00% 12.51%,20.00% 14.00%,21.00% 15.78%,22.00% 17.88%,23.00% 20.28%,24.00% 23.00%,25.00% 26.08%,26.00% 29.50%,27.00% 33.17%,28.00% 37.00%,29.00% 41.09%,30.00% 45.44%,31.00% 49.82%,32.00% 54.00%,33.00% 58.01%,34.00% 61.94%,35.00% 65.65%,36.00% 69.00%,37.00% 71.99%,38.00% 74.69%,39.00% 77.04%,40.00% 79.00%,41.00% 80.61%,42.00% 81.88%,43.00% 82.70%,44.00% 83.00%,45.00% 82.70%,46.00% 81.88%,47.00% 80.61%,48.00% 79.00%,49.00% 76.99%,50.00% 74.56%,51.00% 71.85%,52.00% 69.00%,53.00% 65.98%,54.00% 62.75%,55.00% 59.39%,56.00% 56.00%,57.00% 52.50%,58.00% 48.88%,59.00% 45.31%,60.00% 42.00%,61.00% 38.95%,62.00% 36.06%,63.00% 33.40%,64.00% 31.00%,65.00% 28.80%,66.00% 26.81%,67.00% 25.16%,68.00% 24.00%,69.00% 23.41%,70.00% 23.31%,71.00% 23.55%,72.00% 24.00%,73.00% 24.62%,74.00% 25.50%,75.00% 26.62%,76.00% 28.00%,77.00% 29.72%,78.00% 31.75%,79.00% 33.91%,80.00% 36.00%,81.00% 38.09%,82.00% 40.25%,83.00% 42.28%,84.00% 44.00%,85.00% 45.42%,86.00% 46.62%,87.00% 47.52%,88.00% 48.00%,89.00% 48.06%,90.00% 47.75%,91.00% 47.06%,92.00% 46.00%,93.00% 44.49%,94.00% 42.56%,95.00% 40.35%,96.00% 38.00%,97.00% 35.20%,98.00% 32.00%,99.00% 29.05%,100.00% 27.00%,100.00% 62.00%,99.00% 64.25%,98.00% 67.50%,97.00% 71.00%,96.00% 74.00%,95.00% 76.40%,94.00% 78.56%,93.00% 80.45%,92.00% 82.00%,91.00% 83.29%,90.00% 84.31%,89.00% 84.93%,88.00% 85.00%,87.00% 84.43%,86.00% 83.31%,85.00% 81.79%,84.00% 80.00%,83.00% 77.92%,82.00% 75.50%,81.00% 72.83%,80.00% 70.00%,79.00% 66.87%,78.00% 63.44%,77.00% 60.04%,76.00% 57.00%,75.00% 54.38%,74.00% 52.00%,73.00% 49.88%,72.00% 48.00%,71.00% 46.30%,70.00% 44.81%,69.00% 43.66%,68.00% 43.00%,67.00% 42.87%,66.00% 43.19%,65.00% 43.91%,64.00% 45.00%,63.00% 46.46%,62.00% 48.31%,61.00% 50.51%,60.00% 53.00%,59.00% 55.85%,58.00% 59.06%,57.00% 62.49%,56.00% 66.00%,55.00% 69.68%,54.00% 73.56%,53.00% 77.41%,52.00% 81.00%,51.00% 84.35%,50.00% 87.56%,49.00% 90.49%,48.00% 93.00%,47.00% 95.13%,46.00% 96.94%,45.00% 98.27%,44.00% 99.00%,43.00% 99.05%,42.00% 98.50%,41.00% 97.45%,40.00% 96.00%,39.00% 94.04%,38.00% 91.56%,37.00% 88.80%,36.00% 86.00%,35.00% 83.14%,34.00% 80.12%,33.00% 77.05%,32.00% 74.00%,31.00% 70.95%,30.00% 67.88%,29.00% 64.86%,28.00% 62.00%,27.00% 59.24%,26.00% 56.56%,25.00% 54.10%,24.00% 52.00%,23.00% 50.30%,22.00% 48.94%,21.00% 47.85%,20.00% 47.00%,19.00% 46.35%,18.00% 45.94%,17.00% 45.80%,16.00% 46.00%,15.00% 46.55%,14.00% 47.44%,13.00% 48.60%,12.00% 50.00%,11.00% 51.62%,10.00% 53.50%,9.00% 55.62%,8.00% 58.00%,7.00% 61.00%,6.00% 64.50%,5.00% 67.75%,4.00% 70.00%);
+ --liquid-edge2:polygon(4.00% 18.00%,5.00% 18.17%,6.00% 18.38%,7.00% 18.89%,8.00% 20.00%,9.00% 21.84%,10.00% 24.25%,11.00% 27.03%,12.00% 30.00%,13.00% 33.20%,14.00% 36.69%,15.00% 40.34%,16.00% 44.00%,17.00% 47.80%,18.00% 51.75%,19.00% 55.58%,20.00% 59.00%,21.00% 62.04%,22.00% 64.81%,23.00% 67.18%,24.00% 69.00%,25.00% 70.25%,26.00% 71.00%,27.00% 71.25%,28.00% 71.00%,29.00% 70.20%,30.00% 68.88%,31.00% 67.11%,32.00% 65.00%,33.00% 62.47%,34.00% 59.50%,35.00% 56.28%,36.00% 53.00%,37.00% 49.64%,38.00% 46.12%,39.00% 42.55%,40.00% 39.00%,41.00% 35.38%,42.00% 31.69%,43.00% 28.15%,44.00% 25.00%,45.00% 22.28%,46.00% 19.88%,47.00% 17.78%,48.00% 16.00%,49.00% 14.46%,50.00% 13.19%,51.00% 12.32%,52.00% 12.00%,53.00% 12.25%,54.00% 13.00%,55.00% 14.25%,56.00% 16.00%,57.00% 18.37%,58.00% 21.31%,59.00% 24.60%,60.00% 28.00%,61.00% 31.54%,62.00% 35.31%,63.00% 39.18%,64.00% 43.00%,65.00% 46.89%,66.00% 50.88%,67.00% 54.67%,68.00% 58.00%,69.00% 60.81%,70.00% 63.25%,71.00% 65.31%,72.00% 67.00%,73.00% 68.38%,74.00% 69.44%,75.00% 70.02%,76.00% 70.00%,77.00% 69.25%,78.00% 67.88%,79.00% 66.06%,80.00% 64.00%,81.00% 61.74%,82.00% 59.19%,83.00% 56.29%,84.00% 53.00%,85.00% 49.10%,86.00% 44.69%,87.00% 40.18%,88.00% 36.00%,89.00% 32.10%,90.00% 28.31%,91.00% 24.87%,92.00% 22.00%,93.00% 19.75%,94.00% 18.00%,95.00% 16.75%,96.00% 16.00%,97.00% 15.98%,98.00% 16.62%,99.00% 17.45%,100.00% 18.00%,100.00% 56.00%,99.00% 55.34%,98.00% 54.38%,97.00% 53.47%,96.00% 53.00%,95.00% 52.94%,94.00% 53.12%,93.00% 53.75%,92.00% 55.00%,91.00% 57.02%,90.00% 59.69%,89.00% 62.76%,88.00% 66.00%,87.00% 69.54%,86.00% 73.44%,85.00% 77.37%,84.00% 81.00%,83.00% 84.35%,82.00% 87.56%,81.00% 90.49%,80.00% 93.00%,79.00% 95.16%,78.00% 97.00%,77.00% 98.34%,76.00% 99.00%,75.00% 98.84%,74.00% 98.00%,73.00% 96.66%,72.00% 95.00%,71.00% 92.99%,70.00% 90.56%,69.00% 87.85%,68.00% 85.00%,67.00% 81.94%,66.00% 78.62%,65.00% 75.25%,64.00% 72.00%,63.00% 68.81%,62.00% 65.62%,61.00% 62.62%,60.00% 60.00%,59.00% 57.80%,58.00% 55.94%,57.00% 54.35%,56.00% 53.00%,55.00% 51.83%,54.00% 50.88%,53.00% 50.23%,52.00% 50.00%,51.00% 50.14%,50.00% 50.62%,49.00% 51.55%,48.00% 53.00%,47.00% 55.09%,46.00% 57.75%,45.00% 60.78%,44.00% 64.00%,43.00% 67.52%,42.00% 71.38%,41.00% 75.30%,40.00% 79.00%,39.00% 82.55%,38.00% 86.06%,37.00% 89.29%,36.00% 92.00%,35.00% 94.20%,34.00% 96.00%,33.00% 97.30%,32.00% 98.00%,31.00% 98.00%,30.00% 97.38%,29.00% 96.31%,28.00% 95.00%,27.00% 93.47%,26.00% 91.62%,25.00% 89.47%,24.00% 87.00%,23.00% 84.08%,22.00% 80.75%,21.00% 77.30%,20.00% 74.00%,19.00% 70.81%,18.00% 67.62%,17.00% 64.62%,16.00% 62.00%,15.00% 59.76%,14.00% 57.81%,13.00% 56.21%,12.00% 55.00%,11.00% 54.21%,10.00% 53.81%,9.00% 53.76%,8.00% 54.00%,7.00% 54.74%,6.00% 55.94%,5.00% 57.16%,4.00% 58.00%);
+}
+.liquid-ribbon{position:relative;isolation:isolate;pointer-events:none;width:100%;height:clamp(105px,13vw,190px);margin:-28px 0 -24px;z-index:2;overflow:hidden;filter:drop-shadow(0 8px 14px #0108138c)}
+.liquid-ribbon::before,.liquid-ribbon::after{content:"";position:absolute;inset:0;clip-path:var(--liquid-edge);animation:liquid-sculpt 7s ease-in-out infinite alternate}
+.liquid-ribbon::before{background:linear-gradient(170deg,#a15b0e,#fff5bd 24%,#f1bd49 48%,#885308 76%,#fff1ae);filter:brightness(1.1)}
+.liquid-ribbon::after{inset:8px 0 10px;background:url('image/hue-flow.webp') center 72% / 105% auto no-repeat;animation:liquid-sculpt 7s ease-in-out infinite alternate,liquid-chrome 9s ease-in-out infinite alternate;box-shadow:inset 0 8px 13px #fff8,inset 0 -10px 18px #050712aa}
+@keyframes liquid-sculpt{0%{clip-path:var(--liquid-edge)}100%{clip-path:var(--liquid-edge2)}}
+@keyframes liquid-chrome{from{background-position:center 72%}to{background-position:center 96%}}
+.welcome-ribbon{margin-top:-78px;margin-bottom:-30px;z-index:3;height:clamp(135px,15vw,230px)}
+.mission-ribbon{transform:scaleX(-1);margin-top:-32px;margin-bottom:-22px}
+.belonging-ribbon{margin:12px 0 -28px;height:clamp(95px,11vw,160px)}
+.interior-ribbon{height:clamp(94px,11vw,150px);margin:-18px 0 14px}
+.hue-hero{padding-bottom:93px}
+.living-home .hue-pathways{background:radial-gradient(ellipse at 30% 4%,#18405c,#071a32 55%,#040e1c)!important;color:white!important;padding-top:52px;padding-bottom:75px;overflow:hidden}
+.living-home .hue-pathways::before,.living-home .hue-pathways::after,.living-home .hue-mission::before,.living-home .hue-mission::after{display:none}
+.living-home .hue-pathways .pathway-grid{align-items:start;gap:22px!important}
+.living-home .hue-card{position:relative;isolation:isolate;min-height:322px;border-radius:44% 27% 35% 19% / 25% 34% 19% 26%!important;padding:24px 18px 32px!important;border:3px solid transparent!important;background:radial-gradient(ellipse at 50% 14%,#173a5b,#08182d 65%) padding-box,var(--living-gold) border-box!important;box-shadow:0 15px 55px #0009,0 0 18px #e6ad383b;overflow:hidden}
+.living-home .hue-card:nth-child(2n){margin-top:35px;border-radius:26% 42% 20% 35% / 32% 21% 28% 25%!important}
+.living-home .hue-card:nth-child(3n){border-radius:35% 25% 43% 18% / 27% 36% 21% 23%!important}
+.living-home .hue-card:nth-child(4n){margin-top:18px}
+.living-home .hue-card:hover{box-shadow:0 0 30px #f3c76b60,0 25px 50px #0009;transform:translateY(-8px) scale(1.025)}
+.path-art{display:block;width:100%;height:clamp(120px,13vw,175px);margin:-4px 0 8px;background-position:center;background-repeat:no-repeat;background-size:contain;mask-image:radial-gradient(ellipse at 50% 50%,#000 45%,transparent 76%);animation:path-float 4s ease-in-out infinite alternate}
+.path-heart{background-image:url('image/hue-heart.webp')}
+.path-flow{background-image:url('image/hue-flow.webp');background-size:cover}
+.path-compass{background-image:url('image/hue-compass.webp')}
+@keyframes path-float{from{transform:translateY(-6px) rotate(-3deg) scale(1.04)}to{transform:translateY(5px) rotate(3deg) scale(1.13)}}
+.hue-card:nth-child(2n) .path-art{animation-delay:-2s}
+.living-home .hue-motto{color:#fbd878!important;font-size:clamp(2rem,5vw,4.6rem);padding-top:45px}
+.living-home .quick-paths a{color:#fff!important}
+.living-home .hue-mission{padding-top:66px!important;padding-bottom:65px!important;min-height:390px;background:linear-gradient(90deg,#06172eed,#06172e88,#06172edc),url('image/heartland-tower.webp') center 55%/cover!important}
+.living-home .photo-band,.living-home .community-photo-block{border-radius:35% 8% 30% 10% / 20% 30% 26% 25%!important;border:none!important;background:radial-gradient(ellipse at 20% 30%,#234766,#0a1d34 75%)!important;box-shadow:0 20px 50px #0005}
+.living-home .photo-band img,.living-home .community-photo-block img{border-radius:30% 45% 18% 30% / 40% 30% 25% 35%!important}
+.living-home .partners,.living-home .hub{background:radial-gradient(ellipse at 5% 50%,#163a57,#08192f 78%)!important;border-radius:9% 23% 12% 19% / 55% 24% 44% 26%!important;padding:clamp(30px,5vw,64px)!important;box-shadow:none!important}
+.living-home .find-here{overflow:visible!important;background:transparent!important}
+.living-home .find-here article,.living-home .hub-list div{border:0!important;background:radial-gradient(ellipse at 10% 12%,#214b6b,#0d233b 78%)!important;border-radius:40px 65px 34px 52px/50px 32px 53px 36px!important}
+.living-home .find-here article:nth-child(2n){border-radius:70px 28px 56px 35px/35px 55px 26px 48px!important}
+.living-home .belonging-statement{width:100%!important;min-height:390px!important;padding:clamp(50px,7vw,95px) 7vw!important;display:flex;flex-direction:column;justify-content:center;background:#06172e!important}
+.living-home .belonging-statement::before{inset:0!important;border-radius:0!important;filter:none!important;opacity:1!important;background:linear-gradient(90deg,#06172e 8%,#06172ef2 32%,#06172e18 76%),url('image/hue-flow.webp') right 55%/auto 115% no-repeat!important}
+.living-home .belonging-statement :is(h2,p){max-width:min(58%,650px)!important}
+.living-home .belonging-statement .eyebrow{color:#fbd878!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section{color:#fff!important;background:radial-gradient(ellipse at 10% 5%,#163c5a,#07192e 70%)!important;border-radius:9% 21% 11% 16% / 10% 16% 11% 12%!important;box-shadow:none}
+.interior-page:not(.page-crisis,.page-privacy) .card-section::before,.interior-page:not(.page-crisis,.page-privacy) .card-section::after{display:none}
+.interior-page:not(.page-crisis,.page-privacy) .card-section :is(h2,.section-title){color:#fff!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .eyebrow{color:#f2d072!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card{color:#fff!important;background:radial-gradient(ellipse at 15% 10%,#265373,#0a1b32 79%) padding-box,var(--living-gold) border-box!important;border:2px solid transparent!important;border-radius:18% 30% 17% 23% / 21% 19% 25% 17%!important;padding:clamp(24px,3.1vw,39px)!important;box-shadow:0 12px 35px #0005}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card:nth-child(2n){border-radius:28% 18% 25% 17% / 16% 24% 18% 23%!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card h3{color:#fff!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card .tag,.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card .resource-link{color:#fbd878!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card p{color:#e9edf4!important}
+.interior-page:not(.page-crisis,.page-privacy) .interior-art{mask-image:none;min-height:390px;border-radius:45% 26% 36% 20% / 32% 40% 26% 30%!important}
+.interior-page:not(.page-crisis,.page-privacy) .is-hue .interior-art{border-radius:0!important;mask-image:radial-gradient(ellipse at center,#000 58%,transparent 82%)}
+.page-hue .hue-world img{mask-image:radial-gradient(ellipse at center,#000 60%,transparent 83%)}
+.page-hue .hue-shape{border-radius:12% 25% 12% 20% / 17% 30% 15% 25%!important}
+.motion-paused .liquid-ribbon::before,.motion-paused .liquid-ribbon::after,.motion-paused .path-art{animation-play-state:paused!important}
+@media(max-width:760px){
+ .hue-hero{padding-bottom:74px}
+ .welcome-ribbon{margin-top:-58px;margin-bottom:-20px;height:116px}
+ .liquid-ribbon::after{inset:5px 0 6px;background-size:145% auto}
+ .living-home .hue-pathways{padding:32px 4vw 54px!important}
+ .living-home .hue-pathways .pathway-grid{gap:10px!important}
+ .living-home .hue-card{min-height:255px;padding:17px 10px 22px!important;border-radius:30% 18% 24% 18% / 21% 27% 19% 22%!important}
+ .living-home .hue-card:nth-child(2n){margin-top:18px;border-radius:18% 31% 19% 24% / 26% 20% 23% 18%!important}
+ .living-home .hue-card:nth-child(3n){border-radius:25% 18% 30% 18% / 19% 25% 20% 21%!important}
+ .path-art{height:108px}
+ .living-home .hue-card h3{font-size:1.05rem!important}
+ .living-home .hue-card p{font-size:.86rem!important}
+ .living-home .belonging-statement{min-height:390px!important;padding:38px 6vw 140px!important;justify-content:flex-start}
+ .living-home .belonging-statement::before{background:linear-gradient(180deg,#06172e 5%,#06172ef7 36%,#06172e33 71%,transparent),url('image/hue-flow.webp') center bottom/100% auto no-repeat!important}
+ .living-home .belonging-statement :is(h2,p){max-width:100%!important}
+ .living-home .partners,.living-home .hub,.living-home .photo-band,.living-home .community-photo-block{border-radius:36px 64px 37px 55px!important}
+ .interior-page:not(.page-crisis,.page-privacy) .interior-art{height:245px;min-height:245px}
+ .interior-page:not(.page-crisis,.page-privacy) .is-hue .interior-art{min-height:260px}
+ .interior-page:not(.page-crisis,.page-privacy) .card-section{border-radius:40px 70px 43px 60px!important;padding:30px 19px!important}
+ .interior-page:not(.page-crisis,.page-privacy) .card-section .page-card{border-radius:35px 55px 35px 45px!important;padding:25px!important}
+ .interior-ribbon{margin-top:-10px;margin-bottom:10px;height:100px}
+}
+@media(prefers-reduced-motion:reduce){.liquid-ribbon::before,.liquid-ribbon::after,.path-art{animation:none!important}}
+/* Crop to the uninterrupted molten pool so the ribbon itself is solid chrome. */
+.liquid-ribbon::after{background-size:140% 1000%!important;background-position:0% 100%;animation:liquid-sculpt 7s ease-in-out infinite alternate,liquid-pool-motion 9s ease-in-out infinite alternate}
+@keyframes liquid-pool-motion{from{background-position:0% 100%}to{background-position:100% 100%}}
+.interior-ribbon {width:calc(100% + 7vw);margin-left:-3.5vw;}
+@media(max-width:760px){.interior-ribbon{width:calc(100% + 6vw);margin-left:-3vw}}

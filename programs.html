@@ -10,22 +10,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="pages.css" />
+<link rel="stylesheet" href="hue-redesign.css"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="living.css">
+<script defer src="living-motion.js"></script>
+<link rel="stylesheet" href="liquid-bold.css">
+<link rel="stylesheet" href="pearl.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="hue-guide.css"><script src="hue-guide.js" defer></script>
 </head>
-<body>
-  <header class="site-header" id="top">
+<body class="interior-page page-programs">
+  <a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="top">
     <a class="brand" href="index.html" aria-label="Heartland Pride Center home"><img src="logo.png" alt="Heartland Pride Center logo"><span><strong>Heartland</strong><em>Pride Center</em></span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="contact.html">Contact</a></nav>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav><a class="header-donate" href="support.html">Donate</a>
   </header>
 
-  <main class="page-main">
-    <section class="page-hero">
-      <p class="eyebrow">Programs & Services</p>
-      <h1>Support that meets people where they actually are.</h1>
-      <p class="intro">HPC is developing practical, community-centered programs focused on prevention, navigation, wellness, and connection.</p>
-    </section>
+  <main id="main-content" tabindex="-1" class="page-main">
+    <section class="page-hero interior-hero is-photo">
+ <div class="interior-copy"><p class="eyebrow">Programs &amp; Services</p><h1>Support that meets people <em>where they are.</em></h1><p class="intro">HPC is developing practical, community-centered programs focused on prevention, navigation, wellness, and connection.</p><div class="actions"><a class="btn primary" href="#program-list">Explore programs</a><a class="btn secondary" href="contact.html">Request support</a></div></div>
+ <div class="interior-art"><img decoding="async" src="image/wellness-outreach.webp" alt="Illustrative image of wellness outreach educators speaking with a community member"></div>
+ </section><div class="liquid-ribbon interior-ribbon" aria-hidden="true"></div>
 
-    <section class="page-section">
+    <section class="page-section card-section" id="program-list"><h2 class="section-title">Programs and initiatives</h2><div class="status-callout"><h3>Available online now</h3><p>Explore public referrals, crisis resources and opportunities to get involved. HPC is developing its direct services and is not currently a walk-in clinic or emergency provider.</p><div class="actions"><a class="btn primary" href="resources.html#resource-finder">Find resources</a><a class="btn secondary" href="crisis.html">Immediate support</a></div></div><h3 class="program-subheading">In development</h3>
       <div class="page-grid">
         <article class="page-card"><span class="tag">Prevention</span><h3>HIV/STI Education</h3><p>Safer-sex education, prevention information, testing referrals, PrEP navigation, and outreach materials for community events.</p></article>
         <article class="page-card"><span class="tag">Navigation</span><h3>Resource Guidance</h3><p>Helping people identify affirming options for mental health, housing, legal support, food access, employment, and other needs.</p></article>
@@ -38,13 +44,13 @@
 
     <section class="callout">
       <p class="eyebrow">Still building</p>
-      <h2>Some services are in development while partnerships, training, and funding are secured.</h2>
-      <p>HPC is early-stage, but the structure is already forming. The goal is to grow responsibly, partner with reputable organizations, and build programs that are useful in real life, not just nice on paper.</p>
+      <h2>Building service capacity</h2>
+      <p>HPC is working toward peer support and HIV prevention services, developing partnerships, training, funding and the infrastructure necessary to deliver them. Contact us to discuss collaboration or current information.</p>
       <div class="actions"><a class="btn primary" href="contact.html">Request Support</a><a class="btn secondary" href="partners.html">Help Build This</a></div>
     </section>
   </main>
 
   <footer><p>© 2026 Heartland Pride Center, Inc.</p><div class="footer-nav"><a href="index.html">Home</a><a href="contact.html">Contact</a></div></footer>
-  <script src="script.js"></script>
+  <script src="hpc-public.js?v=release-20261219"></script>
 </body>
 </html>

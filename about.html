@@ -10,24 +10,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="pages.css" />
+<link rel="stylesheet" href="hue-redesign.css"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="living.css">
+<script defer src="living-motion.js"></script>
+<link rel="stylesheet" href="liquid-bold.css">
+<link rel="stylesheet" href="pearl.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="hue-guide.css"><script src="hue-guide.js" defer></script>
 </head>
-<body>
-  <header class="site-header" id="top">
+<body class="interior-page page-about">
+  <a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="top">
     <a class="brand" href="index.html" aria-label="Heartland Pride Center home"><img src="logo.png" alt="Heartland Pride Center logo"><span><strong>Heartland</strong><em>Pride Center</em></span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="contact.html">Contact</a>
-    </nav>
+      <a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+    </nav><a class="header-donate" href="support.html">Donate</a>
   </header>
 
-  <main class="page-main">
-    <section class="page-hero">
-      <p class="eyebrow">About HPC</p>
-      <h1>A community hub built from lived experience, local need, and heart.</h1>
-      <p class="intro">Heartland Pride Center is an emerging LGBTQ+ community resource organization serving Polk County and the surrounding Central Florida Heartland region.</p>
-    </section>
+  <main id="main-content" tabindex="-1" class="page-main">
+    <section class="page-hero interior-hero is-photo">
+ <div class="interior-copy"><p class="eyebrow">About HPC</p><h1>Built from lived experience, local need, and <em>heart.</em></h1><p class="intro">Heartland Pride Center is an emerging LGBTQ+ community resource organization serving Polk County and the surrounding Central Florida Heartland region.</p><div class="actions"><a class="btn primary" href="#purpose">Our purpose</a></div></div>
+ <div class="interior-art"><img decoding="async" src="image/community-conversation.webp" alt="Illustrative image of adults of different ages sharing a conversation in a community room"></div>
+ </section><div class="liquid-ribbon interior-ribbon" aria-hidden="true"></div>
 
-    <section class="feature-panel page-section">
+    <section class="feature-panel page-section" id="purpose">
       <div>
         <p class="eyebrow">Our purpose</p>
         <h2>Real people helping real people.</h2>
@@ -35,7 +41,7 @@
       <p>HPC exists to help people find support without having to wander through confusion, silence, fear, or rejection first. We are building a place where wellness, prevention, resource navigation, community connection, and belonging can live under one roof, even before we have a physical one.</p>
     </section>
 
-    <section class="page-section">
+    <section class="page-section founder-panel"><div><p class="eyebrow">Our founder</p><h2>Gabriel Lozada</h2><p class="founder-role">Founder &amp; Executive Director</p></div><div><p>Gabriel founded Heartland Pride Center to help create a local place for LGBTQ+ people, families, allies and neighbors to find support and community. HPC is building relationships with local organizations, developing outreach and prevention initiatives, and working toward a stronger resource network across Polk County and the Heartland.</p><a class="resource-link" href="contact.html">Connect with HPC</a></div></section><section class="page-section card-section">
       <p class="eyebrow">What guides us</p>
       <div class="page-grid">
         <article class="page-card"><span class="tag">Community</span><h3>Connection before isolation</h3><p>We believe people heal, grow, and thrive when they can find each other safely and honestly.</p></article>
@@ -52,6 +58,6 @@
   </main>
 
   <footer><p>© 2026 Heartland Pride Center, Inc.</p><div class="footer-nav"><a href="index.html">Home</a><a href="contact.html">Contact</a></div></footer>
-  <script src="script.js"></script>
+  <script src="hpc-public.js?v=release-20261219"></script>
 </body>
 </html>

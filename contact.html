@@ -7,13 +7,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="hue-redesign.css"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="living.css">
+<script defer src="living-motion.js"></script>
+<link rel="stylesheet" href="liquid-bold.css">
+<link rel="stylesheet" href="pearl.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="hue-guide.css"><script src="hue-guide.js" defer></script>
 </head>
-<body>
-<header class="site-header" id="top"><a class="brand" href="index.html"><img src="logo.png" alt="Heartland Pride Center logo"><span><strong>Heartland</strong><em>Pride Center</em></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" aria-label="Primary navigation"></nav></header>
-<main class="page-main">
-  <section class="page-hero"><p class="eyebrow">Contact HPC</p><h1>Start the conversation here.</h1><p class="intro">Reach out for support, partnerships, volunteer opportunities, outreach ideas, or general questions.</p></section>
-  <section class="feature-panel page-section"><div><p class="eyebrow">Email</p><h2>info@heartlandpridecenter.org</h2></div><div><p>Use the form below or email HPC directly.</p><div class="actions"><a class="btn primary" href="mailto:info@heartlandpridecenter.org">Email HPC</a></div></div></section>
-  <section class="intake-form" aria-label="Contact form"><p class="eyebrow">Contact form</p><h2>Tell us what you need or how you want to connect.</h2><p class="form-note">Your inquiry is saved in Atlas HQ and emailed to HPC through one verified intake pipeline.</p>
+<body class="interior-page page-contact">
+<a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="top"><a class="brand" href="index.html"><img src="logo.png" alt="Heartland Pride Center logo"><span><strong>Heartland</strong><em>Pride Center</em></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" aria-label="Primary navigation"><a href="gallery.html">Gallery</a></nav><a class="header-donate" href="support.html">Donate</a></header>
+<main id="main-content" tabindex="-1" class="page-main">
+  <section class="page-hero interior-hero editorial-hero">
+ <div class="interior-copy"><p class="eyebrow">Contact HPC</p><h1>Start the conversation <em>here.</em></h1><p class="intro">Reach out for support, partnerships, volunteer opportunities, outreach ideas, or general questions.</p><div class="actions"><a class="btn primary" href="#contact-form">Send a message</a><a class="btn secondary" href="mailto:info@heartlandpridecenter.org">Email HPC</a></div></div>
+
+ </section><div class="liquid-ribbon interior-ribbon" aria-hidden="true"></div>
+  <section class="feature-panel page-section contact-email-panel"><div><p class="eyebrow">Email</p><h2>info@heartlandpridecenter.org</h2></div><div><p>Use the form below or email HPC directly.</p><div class="actions"><a class="btn primary" href="mailto:info@heartlandpridecenter.org">Email HPC</a></div></div></section>
+  <section class="intake-form" id="contact-form" aria-label="Contact form"><p class="eyebrow">Contact form</p><h2>Tell us what you need or how you want to connect.</h2><p class="form-note">Your inquiry will be saved for our team and sent through our notification service. Please avoid sharing sensitive information.</p>
     <form class="form-grid" id="contactIntakeForm">
       <div class="form-field"><label for="contactName">Name *</label><input id="contactName" autocomplete="name" required></div>
       <div class="form-field"><label for="contactEmail">Email *</label><input id="contactEmail" type="email" autocomplete="email" required></div>
@@ -27,5 +37,5 @@
   </section>
 </main>
 <footer><p>© 2026 Heartland Pride Center, Inc.</p></footer>
-<script src="script.js"></script><script src="hpc-data-source.js?v=unified-intake-20260716"></script><script src="hpc-intake.js?v=unified-intake-20260716"></script>
+<script src="hpc-public.js?v=release-20261219"></script><script src="hpc-public-config.js?v=release-20261219"></script><script src="hpc-public-intake.js?v=release-20261219"></script>
 </body></html>

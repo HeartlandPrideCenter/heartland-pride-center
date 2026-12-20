@@ -1,0 +1,79 @@
+/* Hue's living visual language. Navigation, buttons and input controls retain their existing behavior. */
+:root {
+ --living-navy:#06172e;
+ --living-cream:#fffdf7;
+ --living-gold:linear-gradient(110deg,#9a5d16,#ffcf65 22%,#fff4bb 42%,#b57b21 61%,#f5d272 82%,#fff3ba);
+ --wave:polygon(0 47%,3% 40%,6% 33%,9% 26%,12% 20%,15% 15%,18% 12%,21% 11%,24% 12%,27% 15%,30% 20%,33% 26%,36% 34%,39% 43%,42% 53%,45% 61%,48% 69%,51% 75%,54% 78%,57% 80%,60% 79%,63% 75%,66% 69%,69% 61%,72% 51%,75% 41%,78% 32%,81% 24%,84% 18%,87% 14%,90% 13%,93% 15%,96% 20%,100% 28%,100% 100%,0 100%);
+}
+body { background:radial-gradient(ellipse at 88% 8%,#12314e 0,transparent 39%),radial-gradient(ellipse at 5% 65%,#142943 0,transparent 40%),#06172e!important; }
+.site-header {border-bottom:0!important;box-shadow:0 8px 28px #0003}
+.site-header::after{height:4px!important;border-radius:0 0 60% 40%;background:var(--living-gold)!important}
+.hue-hero {padding-bottom:72px}
+.hue-art {animation:liquid-drift 12s ease-in-out infinite alternate;transform-origin:70% 50%}
+@keyframes liquid-drift {from{transform:scale(1) translateY(0)}to{transform:scale(1.035) translateY(3px)}}
+@keyframes gold-flow {from{background-position:0% 50%}to{background-position:100% 50%}}
+.hue-pathways {border:0!important;border-radius:0!important;box-shadow:none!important;margin-top:0!important;padding-top:40px;padding-bottom:52px;isolation:isolate}
+.hue-pathways::before,.hue-pathways::after {content:"";position:absolute;left:0;right:0;height:clamp(27px,4.5vw,65px);pointer-events:none;clip-path:var(--wave)}
+.hue-pathways::before {top:calc(-1 * clamp(25px,4.3vw,62px));background:var(--living-gold);background-size:200% 100%;animation:gold-flow 8s ease-in-out infinite alternate;z-index:-2}
+.hue-pathways::after {top:calc(-1 * clamp(20px,3.9vw,57px));background:var(--living-cream);z-index:-1}
+.hue-card {border-radius:31% 21% 25% 18% / 25% 30% 18% 24%!important;padding:28px 19px!important;background:radial-gradient(ellipse at top left,#214866,#06162d 75%) padding-box,var(--living-gold) border-box!important;border-width:2px!important;min-height:212px}
+.hue-card:nth-child(2n){border-radius:19% 30% 17% 28% / 31% 20% 29% 18%!important}
+.hue-card:nth-child(3n){border-radius:27% 18% 32% 19% / 17% 30% 25% 23%!important}
+.hue-mission {position:relative;border:0!important;padding-top:95px!important;isolation:isolate}
+.hue-mission::before,.hue-mission::after {content:"";position:absolute;top:-2px;left:0;right:0;height:clamp(25px,4vw,56px);clip-path:var(--wave);transform:rotate(180deg);pointer-events:none}
+.hue-mission::before{background:var(--living-gold)}
+.hue-mission::after{top:-7px;background:var(--living-cream)}
+.living-home .photo-band,.living-home .partners,.living-home .hub,.living-home .find-here,.living-home .community-photo-block,.living-home .contact{border:0!important;border-radius:34px 72px 42px 65px / 45px 60px 42px 65px!important;overflow:hidden}
+.living-home .photo-band img,.living-home .community-photo-block img{border-radius:32px 65px 35px 50px!important}
+.living-home .partners:nth-of-type(even),.living-home .hub{border-radius:75px 34px 65px 42px / 60px 45px 65px 42px!important}
+.living-home .belonging-statement {position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:0!important;min-height:260px;background:#06172e!important;padding:50px 6vw!important}
+.living-home .belonging-statement::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06172e 14%,#06172ef2 38%,#06172e35 80%),url('image/hue-flow.webp') right center/auto 128% no-repeat;animation:liquid-drift 14s ease-in-out infinite alternate}
+.living-home .belonging-statement :is(h2,p){position:relative;max-width:690px;text-align:left}
+.interior-page:not(.page-crisis,.page-privacy) .interior-hero{border:0!important;border-radius:12% 25% 12% 6% / 10% 12% 15% 10%!important;box-shadow:none!important;background:transparent!important;gap:8px;align-items:center;overflow:visible}
+.interior-page:not(.page-crisis,.page-privacy) .interior-art{min-height:360px;border-radius:42% 22% 37% 19% / 27% 37% 24% 35%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 92%,transparent)}
+.interior-page:not(.page-crisis,.page-privacy) .is-photo .interior-art::after{background:linear-gradient(90deg,#06172e50,transparent 30%)}
+.interior-page:not(.page-crisis,.page-privacy) .is-hue .interior-art{border-radius:0;mask-image:radial-gradient(ellipse at center,#000 49%,transparent 76%);min-height:400px}
+.interior-page .is-hue .interior-art img{object-fit:contain!important;animation:liquid-drift 10s ease-in-out infinite alternate}
+.interior-page .is-hue .interior-art::after{display:none}
+.interior-page:not(.page-crisis,.page-privacy) .card-section{position:relative;border:0!important;border-radius:55px 125px 64px 105px / 50px 78px 80px 90px!important;padding:clamp(30px,5vw,65px)}
+.interior-page:not(.page-crisis,.page-privacy) .card-section::before{content:"";position:absolute;top:0;left:8%;right:12%;height:12px;border-radius:50%;background:var(--living-gold);transform:rotate(-1deg);pointer-events:none}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card{border:0!important;box-shadow:0 10px 24px #071a3210;border-radius:34px 52px 35px 25px!important;padding:30px;background:radial-gradient(ellipse at top left,#fff,#f9f4e7)}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card:nth-child(2n){border-radius:55px 27px 48px 35px!important}
+.interior-page:not(.page-crisis,.page-privacy) :is(.feature-panel,.callout,.join-intro,.interior-hue-guide){border:0!important;border-radius:35px 80px 32px 65px!important;background:radial-gradient(ellipse at 12% 10%,#183653,#0a2038 74%)!important}
+.interior-page:not(.page-crisis,.page-privacy) .intake-form:not(.modal-source){border:0!important;border-radius:45px 72px 40px 60px!important}
+.interior-hue-guide img{border-radius:31% 21% 24% 18% / 20% 30% 25% 24%!important}
+.page-hue .hue-world{background:transparent;gap:15px;overflow:hidden}
+.page-hue .hue-world img{border-radius:0;box-shadow:none;mask-image:radial-gradient(ellipse at center,#000 45%,transparent 79%);animation:liquid-drift 12s ease-in-out infinite alternate}
+.page-hue .chat-panel{border:0!important;border-radius:34px 60px 40px 50px!important;background:radial-gradient(ellipse at top left,#1a3a59,#102742)}
+.page-hue .hue-shape{overflow:hidden}
+.shape-stage{position:relative;display:grid;place-items:center;min-width:0;min-height:280px;overflow:hidden;mask-image:radial-gradient(ellipse at center,#000 45%,transparent 79%)}
+.shape-stage img{width:100%;height:100%;max-height:340px!important;object-fit:contain!important;border-radius:0!important;animation:liquid-drift 10s ease-in-out infinite alternate}
+.shape-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.shape-controls button,.motion-toggle{font:inherit;font-size:.9rem;color:#f5d77d;background:#071a32;border:1px solid #d4af37;border-radius:24px;padding:9px 14px;cursor:pointer}
+.shape-controls button[aria-pressed=true]{background:var(--gold-metal);color:#061323;font-weight:750}
+.motion-toggle{margin:10px auto 14px;display:block}
+.motion-paused :is(.hue-art,.interior-art img,.hue-world img,.shape-stage img),.motion-paused .hue-pathways::before,.motion-paused .belonging-statement::before{animation-play-state:paused!important}
+.page-crisis .motion-toggle,.page-privacy .motion-toggle{display:none}
+@media(max-width:760px){
+ .hue-hero{padding-bottom:61px}
+ .hue-card{min-height:185px;padding:22px 12px!important;border-radius:24% 17% 22% 15% / 19% 22% 16% 20%!important}
+ .hue-card:nth-child(2n){border-radius:17% 25% 15% 22% / 22% 15% 22% 16%!important}
+ .living-home .belonging-statement{padding:36px 6vw 110px!important;min-height:300px}
+ .living-home .belonging-statement::before{background:linear-gradient(180deg,#06172e 15%,#06172ede 44%,#06172e25 83%),url('image/hue-flow.webp') center bottom/100% auto no-repeat}
+ .interior-page:not(.page-crisis,.page-privacy) .interior-art{width:100%;min-height:245px;height:245px;border-radius:25% 18% 26% 17% / 25% 22% 22% 18%;mask-image:none}
+ .interior-page:not(.page-crisis,.page-privacy) .is-hue .interior-art{min-height:270px;mask-image:radial-gradient(ellipse at center,#000 50%,transparent 78%)}
+ .interior-page:not(.page-crisis,.page-privacy) .card-section{padding:28px 22px;border-radius:38px 53px 32px 43px!important}
+ .interior-page:not(.page-crisis,.page-privacy) :is(.feature-panel,.callout,.join-intro,.interior-hue-guide,.intake-form:not(.modal-source)){border-radius:30px 42px 31px 38px!important}
+ .shape-stage{min-height:190px;height:245px}
+ .living-home .photo-band,.living-home .partners,.living-home .hub,.living-home .find-here,.living-home .community-photo-block,.living-home .contact{border-radius:34px 45px 31px 40px!important}
+}
+@media(prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+/* Flow into the interior content rather than drawing a straight bar above it. */
+.interior-page:not(.page-crisis,.page-privacy) .card-section::before {
+ top:-12px;left:3%;right:3%;height:40px;transform:none;border-radius:0;
+ clip-path:var(--wave);background:var(--living-gold);background-size:200% 100%;animation:gold-flow 10s ease-in-out infinite alternate;
+}
+.interior-page:not(.page-crisis,.page-privacy) .card-section::after{content:"";position:absolute;top:-7px;left:3%;right:3%;height:40px;clip-path:var(--wave);background:var(--living-cream);pointer-events:none}
+.interior-page:not(.page-crisis,.page-privacy) .card-section > * {position:relative;z-index:1}
+.motion-paused .card-section::before{animation-play-state:paused!important}
+@media(max-width:760px){.interior-page:not(.page-crisis,.page-privacy) .card-section::before{height:25px;top:-9px}.interior-page:not(.page-crisis,.page-privacy) .card-section::after{height:25px;top:-5px}}

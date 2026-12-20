@@ -10,37 +10,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="pages.css" />
+<link rel="stylesheet" href="hue-redesign.css"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="living.css">
+<script defer src="living-motion.js"></script>
+<link rel="stylesheet" href="liquid-bold.css">
+<link rel="stylesheet" href="pearl.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="hue-guide.css"><script src="hue-guide.js" defer></script>
 </head>
-<body>
-  <header class="site-header" id="top">
+<body class="interior-page page-support">
+  <a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="top">
     <a class="brand" href="index.html" aria-label="Heartland Pride Center home"><img src="logo.png" alt="Heartland Pride Center logo"><span><strong>Heartland</strong><em>Pride Center</em></span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="crisis.html">Crisis</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="support.html">Support HPC</a><a href="contact.html">Contact</a></nav>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="crisis.html">Crisis</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="support.html">Support HPC</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav><a class="header-donate" href="support.html">Donate</a>
   </header>
 
-  <main class="page-main">
-    <section class="page-hero">
-      <p class="eyebrow">Support Heartland Pride Center</p>
-      <h1>Help build a stronger, safer, more connected Heartland.</h1>
-      <p class="intro">Heartland Pride Center is a grassroots nonprofit organization building an LGBTQ+ community resource hub for Polk County and Florida's Heartland. Your support helps turn care into action.</p>
-    </section>
+  <main id="main-content" tabindex="-1" class="page-main">
+    <section class="page-hero interior-hero is-photo">
+ <div class="interior-copy"><p class="eyebrow">Support Heartland Pride Center</p><h1>Build a stronger, safer, more connected <em>Heartland.</em></h1><p class="intro">Heartland Pride Center is a grassroots nonprofit organization building an LGBTQ+ community resource hub for Polk County and Florida's Heartland. Your support helps turn care into action.</p><div class="actions"><a class="btn primary" href="https://givebutter.com/building-heartland-pride-center-aavkix" target="_blank" rel="noopener">Donate through Givebutter</a><a class="btn secondary" href="#other-ways">Other ways to give</a></div></div>
 
-    <section class="feature-panel page-section">
+ <div class="interior-art"><img decoding="async" src="image/hands-teamwork.webp" alt="Illustrative image of hands joined together in solidarity"></div></section><div class="liquid-ribbon interior-ribbon" aria-hidden="true"></div>
+
+    <section class="intake-form donation-panel" id="give" aria-label="Givebutter donation section">
+      <p class="eyebrow">Give financially</p>
+      <h2>Help us build Heartland Pride Center.</h2>
+      <p class="form-note">Financial support helps fund outreach supplies, printing, resource materials, prevention education, technology, community events, and the infrastructure needed to grow Heartland Pride Center responsibly.</p>
+      <div class="form-actions">
+        <a class="btn primary" href="https://givebutter.com/building-heartland-pride-center-aavkix" target="_blank" rel="noopener">Donate through Givebutter</a>
+        <p class="privacy-line">Opens the live Givebutter campaign on a separate site. No payment is collected directly by this website.</p>
+      </div>
+    </section>
+<section class="feature-panel page-section">
       <div><p class="eyebrow">Why support matters</p><h2>HPC is building practical support from the ground up.</h2></div>
       <div><p>Every contribution helps expand outreach, connect people to affirming resources, support prevention education, strengthen community partnerships, and create visible LGBTQ+ support in a region where access is still too limited.</p></div>
     </section>
 
-    <section class="intake-form" aria-label="Givebutter donation section">
-      <p class="eyebrow">Give financially</p>
-      <h2>Support the mission through Givebutter.</h2>
-      <p class="form-note">Financial support helps fund outreach supplies, printing, resource materials, prevention education, technology, community events, and the infrastructure needed to grow Heartland Pride Center responsibly.</p>
-      <div class="form-actions">
-        <a class="btn primary" href="#givebutter-link-needed">Givebutter Link Needed</a>
-        <p class="privacy-line">Once the official Givebutter campaign link is added, this button will open the live donation page.</p>
-      </div>
-    </section>
 
-    <section class="page-section">
+
+    <section class="page-section card-section">
       <p class="eyebrow">What support makes possible</p>
       <div class="page-grid">
         <article class="page-card"><span class="tag">Outreach</span><h3>Community Presence</h3><p>Tents, tables, banners, outreach kits, resource cards, event supplies, and materials that help HPC show up in the real world.</p></article>
@@ -49,7 +56,7 @@
       </div>
     </section>
 
-    <section class="feature-panel page-section">
+    <section class="feature-panel page-section" id="other-ways">
       <div><p class="eyebrow">More than money</p><h2>Support can look like time, space, supplies, skills, or partnership.</h2></div>
       <div>
         <ul class="page-list">
@@ -71,6 +78,6 @@
   </main>
 
   <footer><p>© 2026 Heartland Pride Center, Inc.</p><div class="footer-nav"><a href="index.html">Home</a><a href="contact.html">Contact</a></div></footer>
-  <script src="script.js"></script>
+  <script src="hpc-public.js?v=release-20261219"></script>
 </body>
 </html>

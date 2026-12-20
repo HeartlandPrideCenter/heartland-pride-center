@@ -10,19 +10,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="pages.css" />
+<link rel="stylesheet" href="hue-redesign.css"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="living.css">
+<script defer src="living-motion.js"></script>
+<link rel="stylesheet" href="liquid-bold.css">
+<link rel="stylesheet" href="pearl.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="hue-guide.css"><script src="hue-guide.js" defer></script>
 </head>
-<body>
-  <header class="site-header" id="top">
+<body class="interior-page page-resources">
+  <a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="top">
     <a class="brand" href="index.html" aria-label="Heartland Pride Center home"><img src="logo.png" alt="Heartland Pride Center logo"><span><strong>Heartland</strong><em>Pride Center</em></span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="crisis.html">Crisis</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="contact.html">Contact</a></nav>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="crisis.html">Crisis</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav><a class="header-donate" href="support.html">Donate</a>
   </header>
 
-  <main class="page-main">
-    <section class="page-hero">
-      <p class="eyebrow">Resource Directory</p>
-      <h1>One place to start when you do not know where to start.</h1>
-      <p class="intro">HPC is developing a verified directory of affirming businesses, organizations, providers, and community resources across Polk County.</p>
+  <main id="main-content" tabindex="-1" class="page-main">
+    <section class="page-hero interior-hero is-photo">
+ <div class="interior-copy"><p class="eyebrow">Resource Directory</p><h1>Find a place <em>to start.</em></h1><p class="intro">HPC is developing a verified directory of affirming businesses, organizations, providers, and community resources across Polk County.</p><div class="actions"><a class="btn primary" href="#resource-finder">Search resources</a><a class="btn secondary" href="crisis.html">Need immediate help?</a></div></div>
+
+ <div class="interior-art"><img decoding="async" src="image/volunteer-booth.webp" alt="Illustrative image of people sharing information at an outreach booth"></div></section><div class="liquid-ribbon interior-ribbon" aria-hidden="true"></div>
+
+
+
+    <section class="page-section card-section" id="resource-finder"><h2 class="section-title">Find support</h2><p class="directory-note">Public referral links checked December 17, 2026. These are not HPC-approved affirming listings or confirmed partners. Contact providers to confirm eligibility and access.</p><div class="finder-controls"><label for="resource-search">Search by service or name</label><input id="resource-search" type="search" placeholder="Try HIV testing, food, jobs…" autocomplete="off"><label for="resource-category">Category</label><select id="resource-category"><option value="all">All categories</option><option value="health">Health &amp; prevention</option><option value="mental">Mental health</option><option value="stability">Housing &amp; essentials</option><option value="employment">Employment</option><option value="legal">Legal assistance</option><option value="safety">Safety &amp; crisis</option></select><button class="finder-reset" type="button" id="resource-reset">Clear filters</button></div><p id="resource-count" role="status" aria-live="polite"></p><div class="page-grid" id="public-resources"></div><p id="resource-empty" hidden>No matching resources. Try another search, clear filters or <a href="contact.html">contact HPC</a>.</p><noscript><p>Enable JavaScript for the searchable directory, or use the <a href="crisis.html">crisis resource list</a>.</p></noscript></section><section class="page-section card-section secondary-directory" id="resource-areas">
+      <h2 class="section-title">Resource areas</h2>
+      <div class="page-grid">
+        <article class="page-card"><span class="tag">Health</span><h3>Medical & Prevention</h3><p>Clinics, testing referrals, PrEP navigation, sexual health education, and wellness providers.</p><a class="resource-link" href="programs.html">Explore health programs</a></article>
+        <article class="page-card"><span class="tag">Support</span><h3>Mental Health</h3><p>Affirming counselors, peer support options, crisis resources, and community wellness programs.</p><a class="resource-link" href="crisis.html">Find crisis support</a></article>
+        <article class="page-card"><span class="tag">Stability</span><h3>Housing & Legal</h3><p>Organizations and services that help with housing, legal needs, identity documents, and safety planning.</p><a class="resource-link" href="contact.html">Contact HPC</a></article>
+        <article class="page-card"><span class="tag">Work</span><h3>Employment</h3><p>Job readiness, resume support, affirming employers, workforce resources, and training opportunities.</p><a class="resource-link" href="contact.html">Contact HPC</a></article>
+        <article class="page-card"><span class="tag">Local</span><h3>Businesses & Allies</h3><p>Affirming local businesses, community spaces, service providers, and ally-led organizations.</p><a class="resource-link" href="business-network.html">Explore Land of Hearts</a></article>
+        <article class="page-card"><span class="tag">Community</span><h3>Events & Groups</h3><p>Social connection, volunteer groups, Pride events, support circles, and safe community gatherings.</p><a class="resource-link" href="volunteer.html">Get involved</a></article>
+      </div>
     </section>
 
     <section class="feature-panel page-section">
@@ -36,28 +56,15 @@
         </ul>
       </div>
     </section>
-
-    <section class="page-section">
-      <p class="eyebrow">Resource areas</p>
-      <div class="page-grid">
-        <article class="page-card"><span class="tag">Health</span><h3>Medical & Prevention</h3><p>Clinics, testing referrals, PrEP navigation, sexual health education, and wellness providers.</p></article>
-        <article class="page-card"><span class="tag">Support</span><h3>Mental Health</h3><p>Affirming counselors, peer support options, crisis resources, and community wellness programs.</p></article>
-        <article class="page-card"><span class="tag">Stability</span><h3>Housing & Legal</h3><p>Organizations and services that help with housing, legal needs, identity documents, and safety planning.</p></article>
-        <article class="page-card"><span class="tag">Work</span><h3>Employment</h3><p>Job readiness, resume support, affirming employers, workforce resources, and training opportunities.</p></article>
-        <article class="page-card"><span class="tag">Local</span><h3>Businesses & Allies</h3><p>Affirming local businesses, community spaces, service providers, and ally-led organizations.</p></article>
-        <article class="page-card"><span class="tag">Community</span><h3>Events & Groups</h3><p>Social connection, volunteer groups, Pride events, support circles, and safe community gatherings.</p></article>
-      </div>
-    </section>
-
-    <section class="intake-form" aria-label="Resource network application form">
+<section class="intake-form" aria-label="Resource network application form">
       <p class="eyebrow">Resource Network Application</p>
       <h2>Request to join the Heartland Pride Center Resource Network.</h2>
-      <p class="form-note">This secure Google Form is the first step for businesses, providers, organizations, and community groups interested in being reviewed for future directory inclusion.</p>
+      <p class="form-note">This link opens a live external Google Form for the first step for businesses, providers, organizations, and community groups interested in being reviewed for future directory inclusion.</p>
       <div class="form-actions"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScFXIZZv3fqXhRCiHBkp-mw2uaLcPh2zzCyj5sOHl9FzM_Frg/viewform?usp=publish-editor" target="_blank" rel="noopener">Open Resource Network Form</a><p class="privacy-line">Submission does not guarantee listing. HPC will review Resource Network applications before inclusion.</p></div>
     </section>
   </main>
 
   <footer><p>© 2026 Heartland Pride Center, Inc.</p><div class="footer-nav"><a href="index.html">Home</a><a href="contact.html">Contact</a></div></footer>
-  <script src="script.js"></script>
-</body>
+  <script src="hpc-public.js?v=release-20261219"></script>
+<script src="resource-finder.js" defer></script></body>
 </html>

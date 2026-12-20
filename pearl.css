@@ -1,0 +1,53 @@
+/* Pearlescent white gives the liquid-metal palette room to breathe. */
+:root{
+ --pearl:radial-gradient(ellipse at 86% 6%,#e6e6f6b3 0,transparent 43%),radial-gradient(ellipse at 11% 86%,#e5edf4b3 0,transparent 48%),radial-gradient(ellipse at 80% 90%,#f8ecd4a3 0,transparent 44%),linear-gradient(127deg,#fff 0%,#fafbfd 22%,#f4f3f8 52%,#fffdf8 77%,#fff 100%);
+ --pearl-card:radial-gradient(ellipse at 80% 5%,#fefeff 0,transparent 64%),linear-gradient(145deg,#fff,#f0f2f7 58%,#fffdf8);
+ --pearl-ink:#0b233e;
+ --pearl-copy:#34475e;
+}
+.living-home .hue-pathways{background:var(--pearl)!important;color:var(--pearl-ink)!important;border-radius:0 0 38% 26% / 0 0 5% 5%!important;padding-top:55px;padding-bottom:72px}
+.living-home .hue-pathways .hue-motto{color:#82601a!important}
+.living-home .quick-paths a{color:var(--pearl-ink)!important}
+.living-home .hue-card{min-height:230px;padding:29px 20px 33px!important;border-width:3px!important;background:radial-gradient(ellipse at 30% 0%,#214968,#06172e 72%) padding-box,var(--gold-metal) border-box!important;box-shadow:0 14px 29px #071a3238,0 2px 5px #8c6a2a41}
+.living-home .hue-card:hover{box-shadow:0 16px 27px #071a324e,0 0 22px #e4b65388}
+.gold-path-symbol{display:block;position:relative;width:67px;height:64px;flex-shrink:0;color:#f9d879;margin:0 auto 16px;filter:drop-shadow(0 2px 5px #d09b3140)}
+.gold-path-symbol::before,.gold-path-symbol::after{content:"";position:absolute;display:block}
+.symbol-health::before{inset:6px;border:2.5px solid currentColor;border-radius:50%}
+.symbol-health::after{background:linear-gradient(currentColor,currentColor) center/31px 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 31px no-repeat;inset:0}
+.symbol-community::before{width:17px;height:17px;border:2.5px solid currentColor;border-radius:50%;left:24px;top:1px;box-shadow:-18px 7px 0 -2px #092039,-18px 7px 0 0 currentColor,18px 7px 0 -2px #092039,18px 7px 0 0 currentColor}
+.symbol-community::after{width:31px;height:24px;border:2.5px solid currentColor;border-radius:20px 20px 6px 6px;left:18px;top:29px;box-shadow:-16px 4px 0 -3px #092039,-16px 4px 0 -1px currentColor,16px 4px 0 -3px #092039,16px 4px 0 -1px currentColor;background:#122f49}
+.symbol-directory::before{inset:4px 12px 4px 12px;border:2.5px solid currentColor;border-radius:6px;transform:rotate(-5deg)}
+.symbol-directory::after{inset:15px 22px;background:repeating-linear-gradient(to bottom,currentColor 0 2px,transparent 2px 9px);transform:rotate(-5deg)}
+.symbol-heart::before{content:"♡";font-family:Arial,sans-serif;inset:0;font-size:68px;line-height:64px;font-weight:400;text-align:center}
+.living-home .hue-pathways .pathway-grid{gap:22px!important}
+.living-home .find-here article{background:var(--pearl-card)!important;color:var(--pearl-ink)!important;border:1px solid #deb85b!important;box-shadow:0 12px 32px #0003}
+.living-home .find-here article h3{color:var(--pearl-ink)!important}
+.living-home .find-here article p{color:var(--pearl-copy)!important}
+.living-home .find-here article::before{display:none!important}
+.living-home .partners[aria-label="Affirming Business Network"],.living-home .partners[aria-label="Donate to Heartland Pride Center"],.living-home .hub{background:var(--pearl)!important;color:var(--pearl-ink)!important;box-shadow:0 16px 50px #0004!important;border:1px solid #e4bd65!important}
+.living-home :is(.partners[aria-label="Affirming Business Network"],.partners[aria-label="Donate to Heartland Pride Center"],.hub) :is(h2,p){color:var(--pearl-copy)!important}
+.living-home :is(.partners[aria-label="Affirming Business Network"],.partners[aria-label="Donate to Heartland Pride Center"],.hub) h2{color:var(--pearl-ink)!important}
+.living-home :is(.partners[aria-label="Affirming Business Network"],.partners[aria-label="Donate to Heartland Pride Center"],.hub) .eyebrow{color:#805710!important}
+.living-home :is(.partners[aria-label="Affirming Business Network"],.hub) .secondary{color:var(--pearl-ink)!important}
+.living-home .hub-list div p{color:#e9edf4!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section{color:var(--pearl-ink)!important;background:var(--pearl)!important;border:1px solid #e5cf92!important;box-shadow:0 14px 30px #0003}
+.interior-page:not(.page-crisis,.page-privacy) .card-section :is(h2,.section-title){color:var(--pearl-ink)!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .eyebrow{color:#795311!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card{color:var(--pearl-ink)!important;background:var(--pearl-card) padding-box,linear-gradient(130deg,#a67b2c,#f8e5ad,#dab05c,#fff1bc) border-box!important;border:1px solid transparent!important;box-shadow:0 10px 24px #0b233e14}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card h3{color:var(--pearl-ink)!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card p{color:var(--pearl-copy)!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card .tag{color:#805710!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card .resource-link{color:#0c355a!important}
+.interior-page:not(.page-crisis,.page-privacy) .card-section .page-card::before{display:none!important}
+.interior-page:not(.page-crisis,.page-privacy) .intake-form:not(.modal-source){background:var(--pearl)!important}
+.interior-page:not(.page-crisis,.page-privacy) .intake-form:not(.modal-source) :is(.intro,.form-note,.privacy-line){color:var(--pearl-copy)!important}
+.living-home .welcome-ribbon{margin-bottom:-25px}
+.living-home .mission-ribbon{margin-top:-48px}
+@media(max-width:760px){
+ .living-home .hue-pathways{border-radius:0 0 35% 22% / 0 0 4% 3%!important;padding:37px 4vw 52px!important}
+ .living-home .hue-pathways .pathway-grid{gap:11px!important}
+ .living-home .hue-card{min-height:210px;padding:21px 10px 23px!important}
+ .gold-path-symbol{transform:scale(.87);margin-bottom:10px}
+ .living-home .mission-ribbon{margin-top:-30px}
+ .interior-page:not(.page-crisis,.page-privacy) .card-section .page-card{padding:24px!important}
+}

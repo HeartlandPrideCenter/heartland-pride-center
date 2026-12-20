@@ -10,21 +10,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="pages.css" />
+<link rel="stylesheet" href="hue-redesign.css"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="living.css">
+<script defer src="living-motion.js"></script>
+<link rel="stylesheet" href="liquid-bold.css">
+<link rel="stylesheet" href="pearl.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="hue-guide.css"><script src="hue-guide.js" defer></script>
 </head>
-<body>
-  <header class="site-header" id="top">
+<body class="interior-page page-crisis">
+  <a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="top">
     <a class="brand" href="index.html" aria-label="Heartland Pride Center home"><img src="logo.png" alt="Heartland Pride Center logo"><span><strong>Heartland</strong><em>Pride Center</em></span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="crisis.html">Crisis</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="contact.html">Contact</a></nav>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="resources.html">Resources</a><a href="crisis.html">Crisis</a><a href="partners.html">Partners</a><a href="volunteer.html">Get Involved</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav><a class="header-donate" href="support.html">Donate</a>
   </header>
 
-  <main class="page-main">
+  <main id="main-content" tabindex="-1" class="page-main">
     <section class="page-hero crisis-hero">
       <p class="eyebrow">Crisis & Immediate Support</p>
       <h1>Are you safe right now?</h1>
       <p class="intro"><strong>If you are in immediate danger or experiencing a life-threatening emergency, call 911 or go to the nearest emergency department.</strong></p>
-      <p class="form-note">Heartland Pride Center is not an emergency response organization. The resources below connect to crisis, shelter, safety, and support services that are intended for immediate or urgent needs.</p>
-      <p class="privacy-line">Last verified: June 25, 2026. Crisis resources change. If a number or link does not work, call 911 for immediate danger or 211 for local referral support.</p>
+      <div class="crisis-actions"><a class="btn primary" href="tel:911">Call 911</a><a class="btn secondary" href="#start">Find immediate resources</a></div><p class="form-note">Heartland Pride Center is not an emergency response organization. The resources below connect to crisis, shelter, safety, and support services that are intended for immediate or urgent needs.</p>
+      <p class="privacy-line">Service availability and contact details can change. Check the provider’s website for current information. If a number or link does not work, call 911 for immediate danger or 211 for local referral support.</p>
     </section>
 
     <section class="quick-help page-section" aria-label="Quick help navigation">
@@ -45,8 +52,8 @@
       <p class="eyebrow">Start here</p>
       <h2>Immediate emergency</h2>
       <div class="resource-grid two">
-        <article class="resource-card urgent"><h3>Call 911</h3><p>Use 911 if there is immediate danger, a medical emergency, violence in progress, fire, overdose, or a life-threatening situation.</p></article>
-        <article class="resource-card"><h3>Call 211</h3><p>211 connects people to local help for housing, food, utility assistance, crisis and emergency needs, health, mental health, and substance use referrals.</p><a class="btn secondary" href="https://www.211.org/" target="_blank" rel="noopener">Visit 211</a></article>
+        <article class="resource-card urgent"><h3><a href="tel:911">Call 911</a></h3><p>Use 911 if there is immediate danger, a medical emergency, violence in progress, fire, overdose, or a life-threatening situation.</p></article>
+        <article class="resource-card"><h3><a href="tel:211">Call 211</a></h3><p>211 connects people to local help for housing, food, utility assistance, crisis and emergency needs, health, mental health, and substance use referrals.</p><a class="btn secondary" href="https://www.211.org/" target="_blank" rel="noopener">Visit 211</a></article>
       </div>
     </section>
 
@@ -54,8 +61,8 @@
       <p class="eyebrow">Mental health crisis</p>
       <h2>Suicide, emotional distress, or mental health crisis</h2>
       <div class="resource-grid">
-        <article class="resource-card"><h3>988 Suicide & Crisis Lifeline</h3><p>Call or text <strong>988</strong>, or use online chat. Available 24/7/365. Free and confidential.</p><a class="btn primary" href="https://988lifeline.org/" target="_blank" rel="noopener">Go to 988</a></article>
-        <article class="resource-card"><h3>Veterans Crisis Line</h3><p>Call <strong>988 then press 1</strong>, text <strong>838255</strong>, or use chat for veterans, service members, and loved ones.</p><a class="btn secondary" href="https://www.veteranscrisisline.net/" target="_blank" rel="noopener">Veterans Support</a></article>
+        <article class="resource-card"><h3>988 Suicide & Crisis Lifeline</h3><p>Call <strong><a href="tel:988">988</a></strong> or <a href="sms:988">text 988</a>, or use online chat. Available 24/7/365. Free and confidential.</p><a class="btn primary" href="https://988lifeline.org/" target="_blank" rel="noopener">Go to 988</a></article>
+        <article class="resource-card"><h3>Veterans Crisis Line</h3><p>Call <strong><a href="tel:988">988 then press 1</a></strong>, text <strong><a href="sms:838255">838255</a></strong>, or use chat for veterans, service members, and loved ones.</p><a class="btn secondary" href="https://www.veteranscrisisline.net/" target="_blank" rel="noopener">Veterans Support</a></article>
         <article class="resource-card"><h3>Not sure what to ask for?</h3><p>You can tell the crisis counselor what is happening in plain language. You do not need to know the perfect words to ask for help.</p></article>
       </div>
     </section>
@@ -64,7 +71,7 @@
       <p class="eyebrow">Emergency housing & shelter</p>
       <h2>If you need somewhere safe to stay tonight</h2>
       <div class="resource-grid two">
-        <article class="resource-card"><h3>Call 211 for current local shelter referrals</h3><p>Shelter availability changes quickly. Call <strong>211</strong> and ask for emergency shelter, homeless services, family shelter, youth shelter, hotel voucher assistance, or domestic violence shelter if safety is involved.</p><a class="btn primary" href="https://www.211.org/" target="_blank" rel="noopener">Find Local 211</a></article>
+        <article class="resource-card"><h3>Call 211 for current local shelter referrals</h3><p>Shelter availability changes quickly. Call <strong><a href="tel:211">211</a></strong> and ask for emergency shelter, homeless services, family shelter, youth shelter, hotel voucher assistance, or domestic violence shelter if safety is involved.</p><a class="btn primary" href="https://www.211.org/" target="_blank" rel="noopener">Find Local 211</a></article>
         <article class="resource-card"><h3>If leaving violence or abuse</h3><p>Do not contact a general shelter first if doing so could put you at risk. Use the domestic violence resources below for confidential safety planning and shelter support.</p><a class="btn secondary" href="#domestic-violence">Domestic Violence Help</a></article>
       </div>
     </section>
@@ -73,7 +80,7 @@
       <p class="eyebrow">Food & basic needs</p>
       <h2>Food, utilities, transportation, clothing, and basic support</h2>
       <div class="resource-grid two">
-        <article class="resource-card"><h3>211 Essential Community Services</h3><p>Call <strong>211</strong> for referrals to food programs, benefits, housing expenses, utilities, health services, mental health, and substance use support.</p><a class="btn primary" href="https://www.211.org/" target="_blank" rel="noopener">Call or Search 211</a></article>
+        <article class="resource-card"><h3>211 Essential Community Services</h3><p>Call <strong><a href="tel:211">211</a></strong> for referrals to food programs, benefits, housing expenses, utilities, health services, mental health, and substance use support.</p><a class="btn primary" href="https://www.211.org/" target="_blank" rel="noopener">Call or Search 211</a></article>
         <article class="resource-card"><h3>Ask specifically</h3><p>When calling, ask for food pantries, hot meals, SNAP help, hygiene supplies, clothing closets, transportation help, utility assistance, and emergency rent help.</p></article>
       </div>
     </section>
@@ -82,7 +89,7 @@
       <p class="eyebrow">Domestic violence</p>
       <h2>If you are being hurt, threatened, controlled, stalked, or unsafe at home</h2>
       <div class="resource-grid">
-        <article class="resource-card"><h3>National Domestic Violence Hotline</h3><p>Call <strong>1-800-799-SAFE (7233)</strong>, text <strong>START</strong> to <strong>88788</strong>, or chat online. Free, confidential, 24/7.</p><a class="btn primary" href="https://www.thehotline.org/" target="_blank" rel="noopener">Get DV Help</a></article>
+        <article class="resource-card"><h3>National Domestic Violence Hotline</h3><p>Call <strong><a href="tel:18007997233">1-800-799-SAFE (7233)</a></strong>, text <strong>START</strong> to <strong><a href="sms:88788">88788</a></strong>, or chat online. Free, confidential, 24/7.</p><a class="btn primary" href="https://www.thehotline.org/" target="_blank" rel="noopener">Get DV Help</a></article>
         <article class="resource-card"><h3>Digital safety</h3><p>If someone monitors your phone or browser, use a safer device if possible. The Hotline website includes quick-exit and digital safety guidance.</p></article>
         <article class="resource-card"><h3>Emergency shelter</h3><p>Ask the hotline or 211 for confidential domestic violence shelter and safety planning. Shelter locations are often not public for safety reasons.</p></article>
       </div>
@@ -92,7 +99,7 @@
       <p class="eyebrow">Sexual assault</p>
       <h2>If you experienced sexual assault, abuse, or harassment</h2>
       <div class="resource-grid two">
-        <article class="resource-card"><h3>RAINN National Sexual Assault Hotline</h3><p>Call <strong>800-656-HOPE (4673)</strong>, text <strong>HOPE</strong> to <strong>64673</strong>, or chat online. Free, confidential, 24/7.</p><a class="btn primary" href="https://rainn.org/help-and-healing/hotline/" target="_blank" rel="noopener">RAINN Hotline</a></article>
+        <article class="resource-card"><h3>RAINN National Sexual Assault Hotline</h3><p>Call <strong><a href="tel:8006564673">800-656-HOPE (4673)</a></strong>, text <strong>HOPE</strong> to <strong><a href="sms:64673">64673</a></strong>, or chat online. Free, confidential, 24/7.</p><a class="btn primary" href="https://rainn.org/help-and-healing/hotline/" target="_blank" rel="noopener">RAINN Hotline</a></article>
         <article class="resource-card"><h3>Medical care can be time-sensitive</h3><p>If you may want medical care, evidence collection, STI prevention, pregnancy prevention, or injury care, consider contacting RAINN or going to an emergency department as soon as safely possible.</p></article>
       </div>
     </section>
@@ -101,8 +108,8 @@
       <p class="eyebrow">LGBTQ+ support</p>
       <h2>LGBTQ+ and transgender crisis support</h2>
       <div class="resource-grid">
-        <article class="resource-card"><h3>The Trevor Project</h3><p>For LGBTQ+ young people. Call <strong>1-866-488-7386</strong>, text <strong>START</strong> to <strong>678-678</strong>, or chat online. Free and confidential, 24/7.</p><a class="btn primary" href="https://www.thetrevorproject.org/get-help/" target="_blank" rel="noopener">Trevor Support</a></article>
-        <article class="resource-card"><h3>Trans Lifeline</h3><p>Peer support run by trans people for trans and questioning people. USA: <strong>877-565-8860</strong>. Current listed hours are Monday-Friday, 1 PM-9 PM Eastern.</p><a class="btn secondary" href="https://translifeline.org/hotline/" target="_blank" rel="noopener">Trans Lifeline</a></article>
+        <article class="resource-card"><h3>The Trevor Project</h3><p>For LGBTQ+ young people. Call <strong><a href="tel:18664887386">1-866-488-7386</a></strong>, text <strong>START</strong> to <strong><a href="sms:678678">678-678</a></strong>, or chat online. Free and confidential, 24/7.</p><a class="btn primary" href="https://www.thetrevorproject.org/get-help/" target="_blank" rel="noopener">Trevor Support</a></article>
+        <article class="resource-card"><h3>Trans Lifeline</h3><p>Peer support run by trans people for trans and questioning people. USA: <strong><a href="tel:8775658860">877-565-8860</a></strong>. Check current operating hours on the provider’s website.</p><a class="btn secondary" href="https://translifeline.org/hotline/" target="_blank" rel="noopener">Trans Lifeline</a></article>
         <article class="resource-card"><h3>988 is still available</h3><p>Anyone can call or text 988 for mental health crisis support, including LGBTQ+ people. For LGBTQ+ youth-specific support, use The Trevor Project.</p></article>
       </div>
     </section>
@@ -111,7 +118,7 @@
       <p class="eyebrow">Substance use & recovery</p>
       <h2>Drug, alcohol, and treatment referral support</h2>
       <div class="resource-grid two">
-        <article class="resource-card"><h3>SAMHSA National Helpline</h3><p>Call <strong>1-800-662-HELP (4357)</strong> for free, confidential, 24/7 treatment referral and information for mental health and substance use disorders.</p><a class="btn primary" href="https://www.samhsa.gov/find-help/helplines/national-helpline" target="_blank" rel="noopener">SAMHSA Helpline</a></article>
+        <article class="resource-card"><h3>SAMHSA National Helpline</h3><p>Call <strong><a href="tel:18006624357">1-800-662-HELP (4357)</a></strong> for free, confidential, 24/7 treatment referral and information for mental health and substance use disorders.</p><a class="btn primary" href="https://www.samhsa.gov/find-help/helplines/national-helpline" target="_blank" rel="noopener">SAMHSA Helpline</a></article>
         <article class="resource-card"><h3>Overdose or medical emergency</h3><p>Call 911 immediately for overdose, severe intoxication, withdrawal emergency, loss of consciousness, breathing problems, or danger to self or others.</p></article>
       </div>
     </section>
@@ -124,6 +131,6 @@
   </main>
 
   <footer><p>© 2026 Heartland Pride Center, Inc.</p><div class="footer-nav"><a href="index.html">Home</a><a href="contact.html">Contact</a></div></footer>
-  <script src="script.js"></script>
+  <script src="hpc-public.js?v=release-20261219"></script>
 </body>
 </html>
