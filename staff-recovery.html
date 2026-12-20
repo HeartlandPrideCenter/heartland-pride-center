@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Staff account recovery | Heartland Pride Center</title>
+<script src="hpc-data-source.js"></script>
+<script src="staff-recovery.js" defer></script>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;color:#f8f5ed;background:#061323}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:22px}
+main{width:min(100%,440px);background:#0d2238;border:1px solid #66582e;border-radius:24px;padding:clamp(24px,6vw,40px);box-shadow:0 20px 65px #0005}
+img{display:block;width:68px;margin:0 auto 20px}h1{font-size:1.7rem;line-height:1.15;text-align:center;margin:0 0 12px}p{line-height:1.55;color:#d6deea}
+label{display:block;font-weight:700;margin-top:18px}input{display:block;width:100%;margin:8px 0 0;padding:13px 14px;border:1px solid #7b8da2;border-radius:10px;background:#061323;color:white;font:inherit}
+button{width:100%;margin-top:24px;padding:14px;border:0;border-radius:999px;color:#101c28;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(125deg,#b78a35,#ffedaa,#d4af37,#f1d77b)}
+button:disabled{opacity:.65;cursor:wait}a{color:#f0ce73}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f0ce73;outline-offset:3px}
+.back{display:block;text-align:center;margin-top:24px}#status{margin-top:18px;overflow-wrap:anywhere}#status:empty{display:none}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="logo.png" alt="Heartland Pride Center">
+<h1 id="heading">Forgot your password?</h1>
+<p id="intro">Enter your staff email address. We'll send a secure link to reset your password.</p>
+<form id="request-form">
+<label for="email">Staff email</label>
+<input id="email" name="email" type="email" autocomplete="username" required>
+<button type="submit">Send reset link</button>
+</form>
+<form id="update-form" hidden>
+<label for="password">New password</label>
+<input id="password" type="password" autocomplete="new-password" minlength="12" required>
+<label for="confirm-password">Confirm new password</label>
+<input id="confirm-password" type="password" autocomplete="new-password" minlength="12" required>
+<button type="submit">Set new password</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<a class="back" href="staff.html">Return to staff sign-in</a>
+</main>
+</body>
+</html>
