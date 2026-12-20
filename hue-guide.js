@@ -13,7 +13,7 @@
     about: {label:'About HPC', answer:'Heartland Pride Center is a grassroots Florida nonprofit founded in Lake Wales. HPC is developing an LGBTQ+ community resource hub for Polk County and Florida’s Heartland. LGBTQ+ people, families, allies and neighbors are welcome.', links:[['About HPC','about.html'],['Our programs','programs.html']]},
     hue: {label:'About Hue', answer:'I’m Hue, the Living Rainbow. I’m made of fluid rainbow metal with no fixed form. I can shapeshift and express myself through color. Heartland Pride Center is my home, and I’m here to help you find your way around.', links:[['About Hue','hue.html']]},
     events: {label:'Events', answer:'For current outreach opportunities and community updates, connect with HPC on its social channels or contact the organization. There is no live event calendar on this website.', links:[['Contact HPC','contact.html'],['HPC on Facebook','https://www.facebook.com/people/Heartland-Pride-Center/61577565114125/']]},
-    privacy: {label:'Privacy', answer:'I use prepared HPC information. Your questions are processed on this page; they are not transmitted to an AI service or stored. Please avoid entering private medical or personal details.', links:[['Privacy information','privacy.html']]}
+    privacy: {label:'Privacy', answer:'I use prepared HPC information. Your questions are processed on this page; they are not sent to an external service or stored. Please avoid entering private medical or personal details.', links:[['Privacy information','privacy.html']]}
   };
   const rules=[
     ['crisis', /\b(suicid\w*|self.harm|kill myself|end my life|911|988|emergency|crisis|immediate danger)\b/],
@@ -30,7 +30,7 @@
     ['hue', /\b(hue|rainbow|shapeshift\w*|mascot|ambassador|who are you|your name)\b/],
     ['about', /\b(hpc|heartland pride|who|mission|founder|about|purpose|lake wales|polk|lgbtq\w*)\b/]
   ];
-  topic.gallery = {answer:'Explore HPC’s Community Gallery for illustrative scenes of community connection, service and celebrations. The current images are AI-generated and do not document actual HPC events.',links:[['Community Gallery','gallery.html']]};
+  topic.gallery = {answer:'Explore HPC’s Community Gallery for illustrative scenes of community connection, service and celebrations. The gallery illustrates what community connection can look like.',links:[['Community Gallery','gallery.html']]};
   function resolve(question) {
     const q=question.toLowerCase().replace(/’/g,"'");
     const match=rules.find(([,re])=>re.test(q));
