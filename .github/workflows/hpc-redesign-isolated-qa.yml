@@ -1,0 +1,461 @@
+name: HPC redesign isolated PostgreSQL and SMTP QA
+on:
+  push:
+    branches: ['qa/hpc-redesign-integration']
+    paths: ['.github/workflows/hpc-redesign-isolated-qa.yml']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Materialize synthetic fixture only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hpc-qa"
+          cd "$RUNNER_TEMP/hpc-qa"
+          cat > 'setup.sql' <<'HPC_QA_PAYLOAD_END'
+          \set ON_ERROR_STOP on
+          create role anon nologin;
+          create role authenticator login password 'synthetic-ci-only';
+          grant anon to authenticator;
+          create table public.applications (
+           id uuid primary key default gen_random_uuid(),
+           created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+           type text not null default 'business',status text not null default 'pending',
+           organization_name text,contact_name text,email text,phone text,website text,category text,address text,city text,county text default 'Polk',description text,notes text,review_notes text,reviewed_at timestamptz,published_at timestamptz
+          );
+          alter table public.applications enable row level security;
+          grant usage on schema public to anon;
+          grant insert on public.applications to anon;
+          create policy synthetic_public_insert on public.applications for insert to anon with check(true);
+          insert into applications (type,status,organization_name) values ('contact','new','Synthetic pre-existing row');
+          -- STAGING CANDIDATE. Do not apply to production without Gabriel's approval.
+          -- Add an optional request ID so pre-existing records and legacy clients remain valid.
+          -- No RLS or role grants are changed. The existing anonymous INSERT-only contract remains.
+          begin;
+          alter table public.applications add column if not exists hpc_intake_request_id uuid;
+          -- A named unique index is essential: the browser accepts only a duplicate from
+          -- this specific index as evidence its previous submission was already saved.
+          create unique index if not exists applications_hpc_intake_request_id_uidx
+            on public.applications (hpc_intake_request_id);
+          notify pgrst, 'reload schema';
+          commit;
+          do $$ begin
+            if not exists (select 1 from applications where organization_name = 'Synthetic pre-existing row' and hpc_intake_request_id is null) then raise exception 'Legacy row lost'; end if;
+          end $$;
+          HPC_QA_PAYLOAD_END
+          cat > 'candidate.js' <<'HPC_QA_PAYLOAD_END'
+          (() => {
+            'use strict';
+            if (window.__HPC_UNIFIED_INTAKE__) return;
+            window.__HPC_UNIFIED_INTAKE__ = true;
+          
+            const API = `${window.HPC_DATA_URL || ''}/rest/v1/applications`;
+            const KEY = window.HPC_DATA_PUBLIC_TOKEN || '';
+            const EMAIL = window.HPC_PUBLIC_EMAIL_ENDPOINT || '';
+            const ready = Boolean(window.HPC_DATA_URL && EMAIL && KEY && !KEY.includes('ADD_PUBLIC_TOKEN'));
+            const value = id => (document.getElementById(id)?.value || '').trim();
+            const setStatus = (id, html) => {
+              const el = document.getElementById(id);
+              if (el) {
+                el.style.display = 'block';
+                el.setAttribute('role', 'status');
+                el.setAttribute('aria-live', 'polite');
+                el.innerHTML = html;
+              }
+            };
+          
+            const configs = {
+              contactIntakeForm: {
+                status: 'contactMessageStatus',
+                build() {
+                  const type = value('contactDepartment');
+                  const labels = {contact:'General Contact',resources:'Resource Request',partners:'Partnership Inquiry',volunteers:'Volunteer Interest',events:'Event Request',business:'Business / Directory Inquiry'};
+                  const category = labels[type] || 'General Contact';
+                  const message = value('contactMessage');
+                  return {
+                    payload: {type, status:'new', organization_name:value('contactName'), contact_name:value('contactName'), email:value('contactEmail'), phone:value('contactPhone'), category, city:value('contactCity'), county:'Polk', description:message, notes:`Preferred follow-up: ${value('contactFollowup')}\nRouted department: ${category}\nMessage: ${message}`},
+                    email: {name:value('contactName'), email:value('contactEmail'), phone:value('contactPhone'), city:value('contactCity'), department:category, preferred_follow_up:value('contactFollowup'), message},
+                    subject: `[HPC Contact Form] ${category}`,
+                    success: 'Message received.'
+                  };
+                }
+              },
+              volunteerInterestForm: {
+                status: 'volunteerMessage',
+                build() {
+                  const interests = value('volInterests');
+                  const availability = value('volAvailability');
+                  const experience = value('volExperience');
+                  return {
+                    payload: {type:'volunteer', status:'new', organization_name:value('volName'), contact_name:value('volName'), email:value('volEmail'), phone:value('volPhone'), category:'Volunteer Interest', city:value('volCity'), county:'Polk', description:interests, notes:`Interests: ${interests}\nAvailability: ${availability || 'not provided'}\nExperience/notes: ${experience || 'not provided'}`},
+                    email: {name:value('volName'), email:value('volEmail'), phone:value('volPhone'), city:value('volCity'), interests, availability, experience_or_notes:experience},
+                    subject: '[HPC Volunteer Interest] New submission',
+                    success: 'Volunteer interest received.'
+                  };
+                }
+              },
+              partnerInterestForm: {
+                status: 'partnerStatus',
+                build() {
+                  const category = value('partnerType');
+                  const message = value('partnerMessage');
+                  return {
+                    payload: {type:'partners', status:'new', organization_name:value('partnerOrg'), contact_name:value('partnerName'), email:value('partnerEmail'), phone:value('partnerPhone'), category, city:value('partnerCity'), county:'Polk', description:message, notes:`Partnership type: ${category}\nMessage: ${message}`},
+                    email: {organization:value('partnerOrg'), contact_name:value('partnerName'), email:value('partnerEmail'), phone:value('partnerPhone'), city:value('partnerCity'), partnership_type:category, message},
+                    subject: `[HPC Partner Interest] ${value('partnerOrg')}`,
+                    success: 'Partner interest received.'
+                  };
+                }
+              },
+              landOfHeartsForm: {
+                status: 'applicationMessage',
+                build() {
+                  const selected = [...document.querySelectorAll('input[name="lohBadges"]:checked')].map(x => x.value);
+                  const description = value('lohPublicDescription');
+                  const notes = `Preferred contact: ${value('lohPreferredContact')}\nSelected identifiers: ${selected.join(', ') || 'none'}\nPrivate notes: ${value('lohPrivateNotes') || 'none'}\nConsent: authorized representative certified accuracy and consented to publication if approved.`;
+                  const website = value('lohWebsite');
+                  const normalizedWebsite = website && !/^https?:\/\//i.test(website) ? `https://${website}` : website;
+                  return {
+                    payload: {type:'business', status:'pending', organization_name:value('lohBusinessName'), contact_name:value('lohContactName'), email:value('lohEmail'), phone:value('lohPhone'), website:normalizedWebsite, category:value('lohCategory'), address:value('lohAddress'), city:value('lohCity'), county:'Polk', description, notes},
+                    email: {business_name:value('lohBusinessName'), category:value('lohCategory'), address:value('lohAddress'), city:value('lohCity'), website:normalizedWebsite, contact_name:value('lohContactName'), email:value('lohEmail'), phone:value('lohPhone'), preferred_contact:value('lohPreferredContact'), public_description:description, identifiers:selected.join(', ') || 'none', private_notes:value('lohPrivateNotes')},
+                    subject: `[HPC Business Network] ${value('lohBusinessName')}`,
+                    success: 'Application received.'
+                  };
+                }
+              }
+            };
+          
+            // Request IDs are generated on the client and enforced by the database unique
+            // index. Only a salted fingerprint and submission state are stored in the tab,
+            // never the visitor's contact information, description or private notes.
+            const storagePrefix = 'hpc-intake-v2:';
+            const uniqueIndex = 'applications_hpc_intake_request_id_uidx';
+            const inflight = new WeakSet();
+            const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+            const stateKey = formId => storagePrefix + formId;
+          
+            async function fingerprint(payload, id) {
+              const bytes = new TextEncoder().encode(id + ':' + JSON.stringify(payload));
+              const digest = await crypto.subtle.digest('SHA-256', bytes);
+              return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+            }
+          
+            function readState(formId) {
+              const raw = sessionStorage.getItem(stateKey(formId));
+              if (!raw) return null;
+              const state = JSON.parse(raw);
+              if (!state || !uuidPattern.test(state.id) ||
+                  !/^[0-9a-f]{64}$/i.test(state.fingerprint) ||
+                  !['unknown','rejected','saved'].includes(state.database) ||
+                  !['not_started','pending','accepted','unconfirmed'].includes(state.email)) {
+                throw new Error('invalid local submission state');
+              }
+              return state;
+            }
+          
+            function writeState(formId, state) {
+              const serialized = JSON.stringify(state);
+              sessionStorage.setItem(stateKey(formId), serialized);
+              if (sessionStorage.getItem(stateKey(formId)) !== serialized) {
+                throw new Error('unable to preserve submission reference');
+              }
+            }
+          
+            async function getState(formId, job) {
+              const old = readState(formId);
+              if (old) {
+                if (old.fingerprint === await fingerprint(job.payload, old.id)) return old;
+                // A different payload must not reuse a reference whose outcome is unknown.
+                // Do not silently create a second record either.
+                if (old.database === 'unknown') return { needsOriginal: true, id: old.id };
+              }
+              const id = crypto.randomUUID();
+              const state = { id, fingerprint: await fingerprint(job.payload, id), database:'rejected', email:'not_started' };
+              writeState(formId, state);
+              return state;
+            }
+          
+            async function saveRecord(job, state, formId) {
+              // Persist unknown BEFORE calling fetch to handle refresh, timeouts, and
+              // lost responses after a successful insert.
+              state.database = 'unknown';
+              writeState(formId, state);
+              const response = await fetch(API, {
+                method:'POST',
+                headers:{apikey:KEY, Authorization:'Bearer ' + KEY, 'Content-Type':'application/json', Prefer:'return=minimal'},
+                body:JSON.stringify({...job.payload, hpc_intake_request_id:state.id})
+              });
+              if (response.ok) {
+                state.database = 'saved';
+              } else {
+                const error = await response.json().catch(() => null);
+                // PostgREST returns 409 + SQLSTATE 23505 for a unique-index violation.
+                // Do not accept any other conflict, even another unique constraint.
+                const duplicate = response.status === 409 && error?.code === '23505' &&
+                  typeof error.message === 'string' &&
+                  error.message.includes('"' + uniqueIndex + '"');
+                if (duplicate) state.database = 'saved';
+                else {
+                  const definiteRejection = [400,401,403,404,405,413,415,422].includes(response.status) ||
+                    (response.status === 409 && error?.code === '23505');
+                  state.database = definiteRejection ? 'rejected' : 'unknown';
+                  writeState(formId, state);
+                  throw new Error('database response not confirmed');
+                }
+              }
+              writeState(formId, state);
+            }
+          
+            async function sendEmail(fields, subject, id) {
+              const body = new FormData();
+              Object.entries(fields).forEach(([k,v]) => body.append(k, v || ''));
+              body.append('submission_reference', id);
+              body.append('_subject', subject);
+              body.append('_template', 'table');
+              body.append('_captcha', 'false');
+              const response = await fetch(EMAIL, {method:'POST', headers:{Accept:'application/json'}, body});
+              if (!response.ok) throw new Error('email service did not confirm acceptance');
+              const result = await response.json().catch(() => null);
+              // Never treat a missing, invalid, or false response as success. The provider
+              // may express its affirmative confirmation as a boolean or a string.
+              if (result?.success !== true && !(typeof result?.success === 'string' &&
+                    result.success.trim().toLowerCase() === 'true')) {
+                throw new Error('email service did not confirm acceptance');
+              }
+            }
+          
+            function received(config, state, form, success) {
+              const reference = '<p>Reference: ' + state.id + '</p>';
+              form.reset();
+              if (state.email === 'accepted') {
+                setStatus(config.status, '<strong>' + success + '</strong> Your information was saved and the notification service accepted the email.' + reference);
+              } else {
+                setStatus(config.status, '<strong>' + success + '</strong> Your information was saved. The email notification could not be confirmed. Please do not resubmit. If you need to follow up, share the reference with HPC at <a href="mailto:info@heartlandpridecenter.org">info@heartlandpridecenter.org</a>.' + reference);
+              }
+            }
+          
+            document.addEventListener('submit', async event => {
+              const form = event.target;
+              const config = configs[form?.id];
+              if (!config) return;
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              if (inflight.has(form)) return;
+              if (!form.checkValidity()) { form.reportValidity(); return; }
+              if (form.id === 'landOfHeartsForm' && !document.getElementById('lohConsent')?.checked) {
+                setStatus(config.status, '<strong>Consent is required before submitting.</strong>');
+                return;
+              }
+          
+              const button = form.querySelector('button[type="submit"]');
+              inflight.add(form);
+              if (button) button.disabled = true;
+              setStatus(config.status, '<strong>Submitting...</strong>');
+              let state, job;
+              try {
+                if (!ready) throw new Error('intake connection unavailable');
+                job = config.build();
+                state = await getState(form.id, job);
+                if (state.needsOriginal) {
+                  setStatus(config.status, '<strong>The previous submission has an unconfirmed outcome.</strong> Restore the original details and retry, or contact HPC with reference ' + state.id + '. No new record was submitted.');
+                  return;
+                }
+                if (state.database !== 'saved') await saveRecord(job, state, form.id);
+          
+                // Database receipt is authoritative. The notification is best-effort.
+                // Persist "pending" first so a refresh/lost response cannot trigger a
+                // second email automatically. A staff-side retry requires reconciliation.
+                if (state.email === 'not_started') {
+                  state.email = 'pending';
+                  writeState(form.id, state);
+                  try {
+                    await sendEmail(job.email, job.subject, state.id);
+                    state.email = 'accepted';
+                  } catch (_) {
+                    state.email = 'unconfirmed';
+                  }
+                  writeState(form.id, state);
+                }
+                received(config, state, form, job.success);
+              } catch (_) {
+                if (state?.database === 'saved') {
+                  // Even storage trouble after the insert must not say the DB failed.
+                  received(config, state, form, job.success);
+                } else if (state?.database === 'unknown') {
+                  setStatus(config.status, '<strong>Receipt not yet confirmed.</strong> Your form is still filled in. Retry the same details using this reference: ' + state.id + '. The same reference prevents duplicate records.');
+                } else {
+                  setStatus(config.status, '<strong>Submission not completed.</strong> Your form is still filled in. Please try again or contact HPC at <a href="mailto:info@heartlandpridecenter.org">info@heartlandpridecenter.org</a>.');
+                }
+              } finally {
+                inflight.delete(form);
+                if (button) button.disabled = false;
+              }
+            }, true);
+          })();
+          HPC_QA_PAYLOAD_END
+          cat > 'test.cjs' <<'HPC_QA_PAYLOAD_END'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs'), vm = require('node:vm');
+          const { webcrypto } = require('node:crypto');
+          const origin = process.argv[2];
+          const source = fs.readFileSync(process.argv[3], 'utf8');
+          const forms = {contactIntakeForm:'contactMessageStatus', volunteerInterestForm:'volunteerMessage', partnerInterestForm:'partnerStatus', landOfHeartsForm:'applicationMessage'};
+          const state = () => fetch(origin+'/test-state').then(r=>r.json());
+          const mode = (m) => fetch(origin+'/test-mode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)});
+          const service = () => ({storage:new Map(),fetch:(url,options)=>{assert.ok(url.startsWith(origin+'/'));return fetch(url,options);}});
+          function page(s, formId='contactIntakeForm', overrides={}) {
+            const fields = new Map();
+            const make = id => {
+              if(!fields.has(id))fields.set(id,{value:'Synthetic test '+id, checked:true, style:{}, html:'', setAttribute(){}, set innerHTML(v){this.html=v;}, get innerHTML(){return this.html;}});
+              return fields.get(id);
+            };
+            make('contactName').value='Synthetic Person';
+            make('contactEmail').value='test@example.invalid';
+            make('contactDepartment').value='contact';
+            make('contactMessage').value='Synthetic confidential message';
+            for(const [key,val] of Object.entries(overrides)) Object.assign(make(key),val);
+            const button={disabled:false};
+            const form={id:formId,resetCount:0,checkValidity:()=>true,reportValidity(){},querySelector:()=>button,reset(){this.resetCount++;}};
+            let listener;
+            const ctx={window:{HPC_DATA_URL:origin,HPC_DATA_PUBLIC_TOKEN:'test-token',HPC_PUBLIC_EMAIL_ENDPOINT:origin+'/test-notification'}, document:{getElementById:make,querySelectorAll:()=>[{value:'Ally'}], addEventListener:(name,fn,capture)=>{assert.equal(name,'submit');assert.equal(capture,true);listener=fn;}}, crypto:webcrypto, TextEncoder, FormData, fetch:s.fetch, sessionStorage:{getItem:key=>s.storage.get(key)??null,setItem:(key,val)=>{if(s.storageDenied)throw Error('storage blocked');s.storage.set(key,val);}}};
+            vm.runInNewContext(source,ctx);
+            return { form, make, button, status:()=>make(forms[formId]).html, submit:()=>listener({target:form,preventDefault(){},stopImmediatePropagation(){}})};
+          }
+          
+          (async()=>{
+            for(const id of Object.keys(forms)){
+              const s=service(), p=page(s,id), before=await state();await p.submit(); const after=await state();
+              assert.match(p.status(),/notification service accepted/);
+              assert.equal(after.rows.length,before.rows.length+1);assert.equal(after.notifications.length,before.notifications.length+1);
+              assert.ok(after.notifications.at(-1).includes(after.rows.at(-1).hpc_intake_request_id));
+              console.log('PASS actual HTTP, PostgreSQL/PostgREST, SMTP inbox:',id);
+            }
+            const s=service();let before=await state();await mode({email:'false'});let p=page(s);await p.submit();assert.match(p.status(),/notification could not be confirmed/);
+            p=page(s);await p.submit();assert.match(p.status(),/notification could not be confirmed/);
+            let after=await state();assert.equal(after.rows.length,before.rows.length+1);assert.equal(after.notifications.length,before.notifications.length);
+            console.log('PASS false notification and retry: one record, no email');
+            const lost=service();before=await state();await mode({db:'commit-lost',email:'ok'}); p=page(lost);await p.submit();assert.match(p.status(),/Receipt not yet confirmed/);
+            p=page(lost);await p.submit();assert.match(p.status(),/notification service accepted/);
+            after=await state();assert.equal(after.rows.length,before.rows.length+1);assert.equal(after.notifications.length,before.notifications.length+1);
+            console.log('PASS committed database record with lost response: retry produces one record and one email');
+            before=await state();await mode({db:'reject'});p=page(service());await p.submit();assert.match(p.status(),/Submission not completed/);assert.equal(p.form.resetCount,0);
+            after=await state();assert.equal(after.rows.length,before.rows.length);assert.equal(after.notifications.length,before.notifications.length);
+            console.log('PASS rejected database insert, no notification, input retained');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          HPC_QA_PAYLOAD_END
+          cat > 'run.py' <<'HPC_QA_PAYLOAD_END'
+          """Disposable HTTP/PostgreSQL/PostgREST/SMTP integration test. Never connects to production providers."""
+          import email, email.policy, http.server, json, pathlib, re, shutil, smtplib, socketserver, sqlite3, tempfile, threading
+          from email.message import EmailMessage
+          import subprocess, urllib.request, urllib.error
+          
+          ROOT = pathlib.Path(__file__).resolve().parents[1]
+          notifications = []
+          mode = {'db':'ok','email':'ok'}
+          class SMTP(socketserver.StreamRequestHandler):
+              def handle(self):
+                  self.wfile.write(b'220 local test mail\r\n')
+                  while line := self.rfile.readline():
+                      cmd = line.upper().split(b' ',1)[0].strip()
+                      if cmd == b'DATA':
+                          self.wfile.write(b'354 send data\r\n')
+                          content = []
+                          while (line := self.rfile.readline()) not in (b'.\r\n',b''):
+                              content.append(line)
+                          notifications.append(email.message_from_bytes(b''.join(content), policy=email.policy.default))
+                          self.wfile.write(b'250 stored in local inbox\r\n')
+                      elif cmd == b'QUIT':
+                          self.wfile.write(b'221 goodbye\r\n'); break
+                      else: self.wfile.write(b'250 OK\r\n')
+          
+          class API(http.server.SimpleHTTPRequestHandler):
+              def log_message(self,*args): pass
+              def respond(self,status,body):
+                  self.send_response(status); self.send_header('Content-Type','application/json'); self.end_headers()
+                  self.wfile.write(json.dumps(body).encode())
+              def do_GET(self):
+                  if self.path == '/test-state': return self.respond(200,{'rows':rows(),'notifications':[m.get_content() for m in notifications]})
+                  if self.path.startswith('/rest/v1/'): return self.respond(200,[])
+                  return super().do_GET()
+              def do_POST(self):
+                  raw = self.rfile.read(int(self.headers['Content-Length']))
+                  if self.path == '/test-mode':
+                      mode.update(json.loads(raw)); return self.respond(200,{})
+                  if self.path == '/rest/v1/applications':
+                      row = json.loads(raw)
+                      if mode['db']=='reject': row['hpc_intake_request_id']='not-a-uuid'
+                      request=urllib.request.Request('http://127.0.0.1:33000/applications', data=json.dumps(row).encode(), headers={'Content-Type':'application/json','Prefer':'return=minimal'}, method='POST')
+                      try:
+                          with urllib.request.urlopen(request,timeout=15) as response:
+                              status=response.status
+                              result=response.read()
+                      except urllib.error.HTTPError as error:
+                          status=error.code
+                          result=error.read()
+                      if mode['db']=='commit-lost' and status==201:
+                          mode['db']='ok'; self.close_connection=True; return
+                      return self.respond(status,json.loads(result) if result else {})
+                  if self.path == '/test-notification':
+                      if mode['email']=='false': return self.respond(200,{'success':'false'})
+                      multipart=email.message_from_bytes(b'Content-Type: '+self.headers['Content-Type'].encode()+b'\r\nMIME-Version: 1.0\r\n\r\n'+raw,policy=email.policy.default)
+                      fields={part.get_param('name',header='content-disposition'):part.get_content() for part in multipart.iter_parts()}
+                      msg=EmailMessage(); msg['From']='staging@example.invalid'; msg['To']='test-inbox@example.invalid'; msg['Subject']=fields['_subject']; msg.set_content(json.dumps(fields))
+                      with smtplib.SMTP('127.0.0.1',smtp.server_address[1]) as client: client.send_message(msg)
+                      return self.respond(200,{'success':'true'})
+                  return self.respond(404,{})
+          
+          def rows():
+              raw=subprocess.check_output(['docker','exec','hpc-qa-pg','psql','-U','postgres','-d','postgres','-At','-c',"select coalesce(json_agg(a order by created_at,id),'[]'::json) from applications a"],text=True)
+              return json.loads(raw)
+          
+          # Anonymous callers cannot read the application table.
+          try:
+              urllib.request.urlopen('http://127.0.0.1:33000/applications',timeout=15)
+              raise AssertionError('Anonymous read unexpectedly succeeded')
+          except urllib.error.HTTPError as e:
+              assert e.code in (401,403),e.code
+          print('PASS anonymous reads denied; inserts are tested through real PostgREST.',flush=True)
+          
+          smtp=socketserver.ThreadingTCPServer(('127.0.0.1',0),SMTP)
+          threading.Thread(target=smtp.serve_forever,daemon=True).start()
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),API)
+          origin='http://127.0.0.1:'+str(server.server_address[1])
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          try:
+              subprocess.run(['node',str(pathlib.Path(__file__).with_name('test.cjs')),origin,str(pathlib.Path(__file__).with_name('candidate.js'))],check=True)
+          finally:
+              server.shutdown(); smtp.shutdown()
+          HPC_QA_PAYLOAD_END
+      - name: Start disposable PostgreSQL and PostgREST
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker network create hpc-qa-test
+          docker run -d --name hpc-qa-pg --network hpc-qa-test -e POSTGRES_PASSWORD=synthetic-ci-root postgres:17.6
+          for i in $(seq 1 50); do
+            if docker exec hpc-qa-pg pg_isready -U postgres >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          docker exec -i hpc-qa-pg psql -v ON_ERROR_STOP=1 -U postgres -d postgres < "$RUNNER_TEMP/hpc-qa/setup.sql"
+          docker run -d --name hpc-qa-rest --network hpc-qa-test -p 127.0.0.1:33000:3000 -e PGRST_DB_URI=postgres://authenticator:synthetic-ci-only@hpc-qa-pg:5432/postgres -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon postgrest/postgrest:v12.2.3
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:33000/ >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:33000/ >/dev/null
+      - name: Exercise all four candidate forms through real PostgREST and local SMTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/hpc-qa"
+          python3 run.py
+      - name: Destroy isolated QA containers
+        if: always()
+        shell: bash
+        run: |
+          docker rm -f hpc-qa-rest hpc-qa-pg || true
+          docker network rm hpc-qa-test || true
